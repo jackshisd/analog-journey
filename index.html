@@ -50,7 +50,6 @@ html{scroll-padding-top:64px}
 .node strong{display:block;font:600 14.5px/1.15 "Space Grotesk",sans-serif}
 .node .bar{position:absolute;left:10px;right:10px;bottom:6px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
 .node .bar i{display:block;height:100%;background:var(--b)}
-.node .crs{position:absolute;top:-9px;right:8px;background:var(--c-hs);color:#111;font-size:10.5px;font-weight:700;padding:1px 6px;border-radius:4px}
 .node.locked{border-style:dashed;opacity:.62}
 .node.done{background:var(--b);color:#fff}
 .node.done small{color:#fff}.node.done .bar{background:rgba(255,255,255,.35)}.node.done .bar i{background:#fff}
@@ -74,6 +73,7 @@ aside{align-self:start}
 .flow{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:13px;margin:6px 0}
 .flow span{background:var(--zone);border:1px solid var(--line);border-radius:6px;padding:4px 8px}
 .flow b{color:var(--mute);font-weight:400}
+ul.info{margin:0;padding-left:20px;font-size:14.5px}ul.info li{padding:2px 0}
 ul.ck{list-style:none;margin:0;padding:0}
 ul.ck li label{display:flex;gap:10px;align-items:flex-start;padding:7px 4px;border-radius:6px;cursor:pointer;font-size:14.5px;line-height:1.4}
 ul.ck li label:hover{background:var(--zone)}
@@ -85,6 +85,7 @@ section.band{padding:44px 0;border-top:1px solid var(--line)}
 section.band:nth-of-type(even){background:var(--zone)}
 section.band h2{font-size:clamp(26px,3.4vw,36px);margin-bottom:8px}
 .lede{color:var(--mute);max-width:70ch;margin:0 0 20px}
+.grid4{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}.box p{margin:0 0 10px;font-size:15px}.box .t{color:var(--mute);font-size:13.5px;margin:-4px 0 6px}.box .dl{margin:10px 0;font-size:14.5px}.links{display:flex;flex-wrap:wrap;gap:6px}.links button{border:1px solid var(--line);background:var(--zone);border-radius:6px;padding:8px 10px;min-height:40px;font-size:13px;font-weight:600;cursor:pointer;text-align:left}
 .grid3{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 .course{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
 .course h3{font-size:22px}
@@ -136,16 +137,17 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 <header><div class="wrap">
   <div>
     <h1>Analog IC skill tree</h1>
-    <p>From KCL to a SerDes tape-out. Target: an analog/mixed-signal or SerDes internship for Summer 2028, with applications opening August to October 2027.</p>
+    <p>The complete path from basic circuit analysis to a competitive analog/mixed-signal or SerDes IC-design internship for Summer 2028. Applications open August to October 2027; graduation is December 2028.</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="pct">0%</b><span>of the tree</span></div>
     <div class="stat"><b id="stDone">0/19</b><span>stages mastered</span></div>
+    <div class="stat"><b id="hrsLeft">0</b><span>study hours left (est.)</span></div>
     <div class="stat"><b id="days">0</b><span id="daysL">days to applications</span></div>
   </div>
 </div></header>
 <nav class="scroll">
-  <a href="#tree">Skill tree</a><a href="#quarter">Winter 2027 courses</a><a href="#timeline">Timeline</a><a href="#ladder">Project ladder</a><a href="#resume">Résumé</a><a href="#interview">Interview list</a><a href="#ready">Readiness</a><a href="#priority">Priorities</a>
+  <a href="#tree">Skill tree</a><a href="#expect">What NVIDIA expects</a><a href="#timeline">Timeline</a><a href="#plan">Phase plan</a><a href="#ladder">Project ladder</a><a href="#resume">Résumé</a><a href="#interview">Interview list</a><a href="#ready">Readiness</a><a href="#priority">Priorities</a>
 </nav>
 
 <div class="wrap main" id="tree">
@@ -153,22 +155,32 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
     <div class="next" id="next"></div>
     <div class="legend" id="legend"></div>
     <div class="treebox scroll"><div class="tree" id="treeEl"><svg id="edges" aria-hidden="true"></svg></div></div>
-    <p class="note">Solid nodes are mastered, dashed nodes still need their prerequisites half done. Yellow tags mark stages your Winter 2027 courses feed. Click any node to open its checklist.</p>
+    <p class="note">Hour estimates are rough guides, not targets. Solid nodes are mastered, dashed nodes still need their prerequisites half done.  Click any node to open its checklist.</p>
   </div>
   <aside><div class="panel" id="panel"></div></aside>
 </div>
 
-<section class="band" id="quarter"><div class="wrap">
-  <h2>Winter 2027: what your three courses unlock</h2>
-  <p class="lede">The quarter's self-study target from the plan is MOSFET fundamentals, single-transistor amplifiers, mirrors, differential pairs, feedback and Cadence basics, ending with a schematic-level differential amplifier. Here is how each course plugs into the tree.</p>
-  <div class="grid3" id="courses"></div>
-  <p class="note">Course topics for 101A and 115DA are my reading of UCLA's catalog (101A as Engineering Electromagnetics, 115B as Analog Electronic Circuits II, 115DA as the analog design capstone studio). If your syllabus says otherwise, tell me and I'll remap the tags.</p>
+<section class="band" id="expect"><div class="wrap">
+  <h2>What NVIDIA actually expects from an intern</h2>
+  <p class="lede">Not everything. It wants four things, and every stage below serves one of them. The missing ingredient today is deep, demonstrable ownership of transistor-level IC designs, not another embedded project.</p>
+  <div class="grid4">
+    <div class="box"><h3>Strong fundamentals</h3><p>Devices, amplifiers, feedback, noise. Derive it without a simulator.</p><div class="links"><button data-go="3">Stage 3</button><button data-go="4">Stage 4</button><button data-go="6">Stage 6</button></div></div>
+    <div class="box"><h3>Transistor-level designs</h3><p>Two or three projects you understand completely, through post-layout.</p><div class="links"><button data-go="9">Stage 9</button><button data-go="16">Stage 16</button></div></div>
+    <div class="box"><h3>The complete IC flow</h3><p>Specs, sizing, PVT, Monte Carlo, layout, DRC/LVS, extraction, tape-out.</p><div class="links"><button data-go="8">Stage 8</button><button data-go="10">Stage 10</button><button data-go="19">Stage 19</button></div></div>
+    <div class="box"><h3>Reasoning on the unfamiliar</h3><p>Talk through a circuit you have never seen, and defend every choice in your own.</p><div class="links"><button data-go="20">Goal checklist</button></div></div>
+  </div>
 </div></section>
 
 <section class="band" id="timeline"><div class="wrap">
   <h2>Two years, eight phases</h2>
   <p class="lede">The red line is today. Applications open before the tape-out, so the post-layout OTA from Spring 2027 has to carry the first round.</p>
   <div class="scroll"><div class="gantt" id="gantt"></div></div>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap">
+  <h2>Phase plan</h2>
+  <p class="lede">What to work on in each phase, its deliverable, and the stages it draws from. Keep your analog fundamentals warm during the Lightmatter summer without letting them crowd out the internship itself.</p>
+  <div class="cols" id="planEl"></div>
 </div></section>
 
 <section class="band" id="ladder"><div class="wrap">
@@ -199,8 +211,6 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
   <h2>Where the hours go</h2>
   <p class="lede">The missing ingredient is deep, demonstrable ownership of transistor-level designs, so nearly half the time goes there. Your PCB, embedded, lab and reliability breadth is already a strength.</p>
   <div class="pri" id="priEl"></div>
-  <h3 style="margin:28px 0 10px;font-size:20px">Apply to, August to October 2027</h3>
-  <div class="targets" id="targets"></div>
 </div></section>
 
 <footer><div class="wrap">
@@ -217,89 +227,88 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 <script>
 {
 const BR={found:['Foundations','--c-found'],core:['Analog core','--c-core'],tool:['Tools and layout','--c-tool'],mixed:['Mixed-signal','--c-mixed'],hs:['High-speed','--c-hs'],lab:['Lab and silicon','--c-lab'],goal:['Goal','--c-goal']};
-const C101='ECE 101A',C115='ECE 115B',C115D='ECE 115DA';
 
 // Stages. x = horizontal position in %, r = row. g = groups [title, items].
 const S=[
-{n:1,name:'Mathematical foundation',br:'found',x:50,r:0,pre:[],why:'Enough math to understand circuit behaviour, not math for its own sake.',crs:[C101],
+{n:1,name:'Mathematical foundation',br:'found',x:50,r:0,pre:[],why:'Enough math to understand circuit behaviour, not math for its own sake.',
  eq:['Z_C=\\frac{1}{j\\omega C},\\qquad Z_L=j\\omega L','H(s)=\\frac{V_{\\mathrm{out}}(s)}{V_{\\mathrm{in}}(s)}','f_p=\\frac{1}{2\\pi RC}'],
  g:[['Learn',['Algebra and systems of equations','Complex numbers and phasors','Exponentials and logarithms','Basic differential equations','Laplace transforms','Fourier series and Fourier transforms','Convolution','Linear algebra','Probability and Gaussian distributions','Mean, variance and standard deviation']],
  ['Mastery checkpoint',['Convert between time and frequency descriptions','Draw a Bode plot for a simple transfer function','Explain what a pole and a zero physically do','Solve a first-order RC transient','Calculate RMS, mean and variance']]]},
-{n:2,name:'Basic circuit analysis',br:'found',x:50,r:1,pre:[1],why:'KCL, Thévenin and RLC intuition underpin every later small-signal model.',crs:[],
+{n:2,name:'Basic circuit analysis',br:'found',x:50,r:1,pre:[1],why:'KCL, Thévenin and RLC intuition underpin every later small-signal model.',
  g:[['Learn',['Voltage, current, power and energy','Ohm\u2019s law','KCL and KVL','Series and parallel networks','Thévenin and Norton equivalents','Superposition','RC, RL and RLC circuits','Resonance and quality factor','First- and second-order transient responses','AC small-signal analysis','Passive filters','Loading and impedance']],
  ['Explain physically',['Why resistor power is I\u00b2R','Why capacitor voltage cannot change instantaneously','Why inductor current cannot change instantaneously','How loading changes circuit gain','Why an LC circuit resonates','Why real capacitors and inductors have ESR and parasitics']],
  ['Project: filters on the bench',['Design and simulate RC low-pass and high-pass filters','Design and simulate an RLC resonant circuit','Design and simulate a passive second-order filter','Measure each with the Analog Discovery 2','Compare calculation, simulation and measurement']]]},
-{n:3,name:'Semiconductor devices',br:'found',x:50,r:2,pre:[2],why:'Connects device physics to analog design: g\u2098, r\u2092 and capacitances are where every amplifier starts.',crs:[C115],
+{n:3,name:'Semiconductor devices',br:'found',x:50,r:2,pre:[2],why:'Connects device physics to analog design: g\u2098, r\u2092 and capacitances are where every amplifier starts.',
  eq:['g_m=\\frac{\\partial I_D}{\\partial V_{GS}},\\quad r_o=\\left(\\frac{\\partial I_D}{\\partial V_{DS}}\\right)^{-1},\\quad g_{mb}=\\frac{\\partial I_D}{\\partial V_{BS}}','A_{v,\\mathrm{intrinsic}}\\approx g_m r_o','\\sigma(\\Delta V_{TH})=\\frac{A_{VT}}{\\sqrt{WL}}\\quad\\text{(Pelgrom)}'],
  g:[['Diodes',['PN-junction formation','Depletion region','Forward and reverse bias','Diffusion and drift','Diode equation','Junction and diffusion capacitance','Temperature dependence','Breakdown']],
  ['MOS capacitors and MOSFETs',['Accumulation, depletion and inversion','Threshold voltage','Weak, moderate and strong inversion','Triode and saturation regions','Body effect','Channel-length modulation','Subthreshold conduction','Velocity saturation','Drain-induced barrier lowering','MOS capacitances','Process and temperature dependence','Planar CMOS versus FinFETs']],
  ['Small-signal and g\u2098/I\u1d05',['g\u2098, r\u2092 and g\u2098\u2086 physically and mathematically','Intrinsic gain g\u2098r\u2092','High g\u2098/I\u1d05: current-efficient, slower, larger devices','Low g\u2098/I\u1d05: faster, more current, lower intrinsic gain','Moderate inversion as the common compromise']],
  ['Noise and variation',['Thermal noise','Flicker noise','Shot noise','Device mismatch','Random versus systematic mismatch','Pelgrom\u2019s model','PVT variation']],
  ['Mastery checkpoint: given an operating point, explain',['Its operating region','What controls its current','How g\u2098 changes with bias','What limits its gain','Which capacitances limit its speed','How temperature and process affect it']]]},
-{n:4,name:'Single-transistor amplifiers',br:'core',x:38,r:3,pre:[3],why:'CS, SF, CG and cascode are the alphabet of every op-amp, TIA and CTLE.',crs:[C115,C115D],
+{n:4,name:'Single-transistor amplifiers',br:'core',x:38,r:3,pre:[3],why:'CS, SF, CG and cascode are the alphabet of every op-amp, TIA and CTLE.',
  eq:['A_v\\approx -g_m\\,(R_D\\parallel r_o)'],
  g:[['Learn deeply',['Common-source amplifier','Source follower','Common-gate amplifier','Cascode amplifier']],
  ['Derive for each stage',['Bias point','Voltage gain','Input resistance','Output resistance','Input and output swing','Frequency response','Noise','Effect of body effect','Effect of channel-length modulation','Why the CS output moves opposite the input, and why finite r\u2092 cuts gain']],
  ['Project: CS amplifier from specs',['Set supply, target gain, bandwidth, load C, current budget and swing','Design it by hand','Verify it in SPICE and explain every discrepancy']]]},
-{n:5,name:'Analog building blocks',br:'core',x:46,r:4,pre:[4],why:'Pick a topology from a specification instead of sizing random transistors.',crs:[C115,C115D],
+{n:5,name:'Analog building blocks',br:'core',x:46,r:4,pre:[4],why:'Pick a topology from a specification instead of sizing random transistors.',
  g:[['Current sources and mirrors',['Basic current mirror','Cascode mirror','Wide-swing cascode','Wilson-style concepts','Start-up requirements','Compliance voltage','Output resistance','Mismatch']],
  ['Differential pairs',['Differential and common-mode signals','Tail current','Differential gain','Common-mode gain','CMRR','Input common-mode range','Large-signal steering','Active loads','Offset and mismatch']],
  ['Bias and references',['Beta multipliers','Supply-independent biasing','Start-up circuits','Bandgap principles','PTAT and CTAT behaviour']],
  ['Amplifiers',['Telescopic cascode OTA','Folded-cascode OTA','Two-stage op-amp','Fully differential amplifiers','Common-mode feedback']],
  ['Comparators',['Static comparators','Dynamic latch comparators','Offset','Metastability','Kickback noise']],
  ['Mastery checkpoint',['Given a spec, choose and justify a topology before sizing anything']]]},
-{n:6,name:'Feedback and stability',br:'core',x:54,r:5,pre:[5],why:'Essential for NVIDIA interviews: loop gain buys accuracy and costs stability.',crs:[C115],
+{n:6,name:'Feedback and stability',br:'core',x:54,r:5,pre:[5],why:'Essential for NVIDIA interviews: loop gain buys accuracy and costs stability.',
  eq:['A_{CL}=\\frac{A}{1+A\\beta}'],
  g:[['Learn',['Open-loop versus closed-loop gain','Negative feedback','Loop gain','Gain and phase margins','Dominant and non-dominant poles','Miller effect','Miller compensation','Pole splitting','Right-half-plane zeros','Slew rate','Settling time','Compensation trade-offs','Loading and stability','Why high loop gain improves accuracy but can create instability']],
  ['Mastery checkpoint: from a Bode plot',['Estimate gain-bandwidth product','Identify dominant poles','Estimate phase margin','Predict ringing or instability','Propose compensation']]]},
-{n:7,name:'Noise and precision',br:'core',x:54,r:6,pre:[6],why:'Know which device dominates the noise and which devices must match.',crs:[C115],
+{n:7,name:'Noise and precision',br:'core',x:54,r:6,pre:[6],why:'Know which device dominates the noise and which devices must match.',
  eq:['\\overline{v_n^2}\\approx\\frac{4kT\\gamma}{g_m}\\;\\Delta f\\quad\\text{(MOSFET thermal, input-referred)}'],
  g:[['Learn',['Input- and output-referred noise','Noise spectral density','Integrated noise','Thermal and flicker-noise corners','Noise bandwidth','Signal-to-noise ratio','Dynamic range','Offset','Common-mode rejection','Power-supply rejection','Mismatch and Monte Carlo yield','Chopping and auto-zeroing concepts']],
  ['Ask of every circuit',['Which device dominates the noise?','Which devices require matching?','How do width, length and current affect noise?','How much noise lies inside the useful bandwidth?']]]},
-{n:8,name:'Cadence Virtuoso and Spectre',br:'tool',x:22,r:4,pre:[4],why:'Learn the tool through complete designs, and predict every plot before you run it.',crs:[C115D],
+{n:8,name:'Cadence Virtuoso and Spectre',br:'tool',x:22,r:4,pre:[4],why:'Learn the tool through complete designs, and predict every plot before you run it.',
  g:[['Schematic flow',['Create libraries, cells and views','Place parameterised devices','Build reusable symbols','Construct proper testbenches','Annotate operating points','Sweep bias and device dimensions']],
  ['Analyses',['DC operating point','DC sweeps','AC analysis','Transient analysis','Noise analysis','Stability analysis','Parametric sweeps','PVT corners','Monte Carlo mismatch','Periodic analyses when appropriate']],
  ['Automation',['ADE Explorer and Assembler','Ocean or SKILL basics','Python result processing','Automated pass/fail checks','Plotting and specification tables']],
  ['Habit',['Write the expected result before every simulation, explain every discrepancy after']]]},
-{n:10,name:'Analog layout',br:'tool',x:22,r:5,pre:[8],why:'Explain why devices sit where they do, and why extracted gain or bandwidth moved.',crs:[],
+{n:10,name:'Analog layout',br:'tool',x:22,r:5,pre:[8],why:'Explain why devices sit where they do, and why extracted gain or bandwidth moved.',
  g:[['Learn',['Device orientation','Symmetry','Common-centroid layout','Interdigitation','Dummy devices','Identical surroundings','Differential routing','Guard rings','Shielding','Substrate noise','Well and body connections','Current density','Electromigration','IR drop','Parasitic capacitance and resistance','Floorplanning','DRC, LVS and extraction']],
  ['Mastery checkpoint: explain',['Why devices were placed in a particular pattern','Which nets are noise-sensitive','Which paths require symmetry','Why extracted gain or bandwidth changed','How you corrected the extracted design']]]},
-{n:9,name:'First complete IC project: OTA',br:'tool',x:36,r:7,pre:[5,6,7,10],why:'Two-stage or folded-cascode OTA through post-layout. The minimum that makes Cadence meaningful on a résumé.',crs:[C115D],
+{n:9,name:'First complete IC project: OTA',br:'tool',x:36,r:7,pre:[5,6,7,10],why:'Two-stage or folded-cascode OTA through post-layout. The minimum that makes Cadence meaningful on a résumé.',
  g:[['Define specs first',['Supply voltage','DC gain','Gain-bandwidth product','Phase margin','Load capacitance','Slew rate','Settling time','Input common-mode range','Output swing','Input-referred noise','Power consumption','PVT range','Yield requirement']],
  ['Complete flow',['1. Select architecture','2. Calculate bias currents','3. Allocate gain and poles','4. Size transistors','5. Verify operating regions','6. Simulate nominal performance','7. Run noise and stability analyses','8. Run PVT corners','9. Run Monte Carlo','10. Complete layout','11. Pass DRC and LVS','12. Extract parasitics','13. Repeat all critical simulations','14. Correct post-layout failures','15. Produce a final specification table']]]},
-{n:12,name:'Digital foundations',br:'mixed',x:64,r:3,pre:[3],why:'Mixed-signal designers have to talk to digital designers, and model analog blocks in Verilog-A.',crs:[],
+{n:12,name:'Digital foundations',br:'mixed',x:64,r:3,pre:[3],why:'Mixed-signal designers have to talk to digital designers, and model analog blocks in Verilog-A.',
  g:[['Learn',['CMOS inverter','Noise margins','Propagation delay','Dynamic versus leakage power','Setup and hold time','Metastability','Flip-flops and latches','Clock-domain crossing','Finite-state machines','Basic Verilog','Basic SystemVerilog','Behavioural modelling']],
  ['Verilog-A/AMS',['Modelling analog blocks','Accelerating system-level simulation','Creating non-ideal behavioural models','Mixed-signal verification']]]},
-{n:11,name:'Data converters and clocking',br:'mixed',x:74,r:6,pre:[6,12],why:'Know the foundations of ADCs, DACs and PLLs; mastery of every architecture is not expected.',crs:[],
+{n:11,name:'Data converters and clocking',br:'mixed',x:74,r:6,pre:[6,12],why:'Know the foundations of ADCs, DACs and PLLs; mastery of every architecture is not expected.',
  eq:['\\mathrm{SNR}_{\\text{ideal}}=6.02N+1.76\\ \\text{dB}'],
  g:[['ADCs',['Quantisation and resolution','SNR and ENOB','Offset, gain error, INL and DNL','Nyquist sampling','Aperture jitter','Flash ADCs','SAR ADCs','Pipeline ADCs','Delta-sigma concepts']],
  ['DACs',['Resistor-string DAC','R-2R DAC','Current-steering DAC','Glitch energy','Matching and segmentation']],
  ['Clocking',['Oscillators','Phase detectors','Charge pumps','Loop filters','VCOs','PLL loop dynamics','Phase noise','Jitter','DLL versus PLL']]]},
-{n:13,name:'Transmission lines and SI',br:'hs',x:86,r:2,pre:[2],why:'High-speed electrical channels, not a full RF specialisation. ECE 101A covers much of this.',crs:[C101],
+{n:13,name:'Transmission lines and SI',br:'hs',x:86,r:2,pre:[2],why:'High-speed electrical channels, not a full RF specialisation.',
  eq:['\\Gamma=\\frac{Z_L-Z_0}{Z_L+Z_0}'],
  g:[['Learn',['Distributed versus lumped behaviour','Characteristic impedance','Propagation delay','Reflection coefficient','Source and load termination','S-parameters','Insertion loss','Return loss','Skin effect','Dielectric loss','Crosstalk','Package parasitics','PCB vias and discontinuities']],
  ['Interpret',['S\u2081\u2081: reflection','S\u2082\u2081: forward transmission','Channel frequency response','Time-domain reflectometry']]]},
-{n:14,name:'Digital communication',br:'hs',x:86,r:3,pre:[13],why:'Eyes, ISI and BER are the language of every SerDes spec.',crs:[],
+{n:14,name:'Digital communication',br:'hs',x:86,r:3,pre:[13],why:'Eyes, ISI and BER are the language of every SerDes spec.',
  g:[['Learn',['Bit rate and symbol rate','NRZ signalling','PAM4 signalling','Inter-symbol interference','Eye diagrams','Jitter','Random and deterministic jitter','Bit-error rate','PRBS sequences','Channel impulse response','Equalisation','Link budgets']],
  ['Explain',['Why PAM4 carries two bits per symbol but has smaller voltage margins than NRZ']]]},
-{n:15,name:'SerDes architecture',br:'hs',x:80,r:7,pre:[5,11,14],why:'The whole link, from serializer to deserializer, and why it needs digital adaptation.',crs:[],
+{n:15,name:'SerDes architecture',br:'hs',x:80,r:7,pre:[5,11,14],why:'The whole link, from serializer to deserializer, and why it needs digital adaptation.',
  flow:['Serializer','TX driver / FFE','Channel','CTLE / VGA','Sampler / DFE','CDR','Deserializer'],
  g:[['Transmitter',['CML drivers','Output impedance','Pre-emphasis','Feed-forward equalisation','Slew rate','Output swing','Serialisation']],
  ['Receiver',['Termination','Continuous-time linear equalisation','Variable-gain amplification','Limiting amplifiers','Samplers','Decision-feedback equalisation','Offset correction']],
  ['Clock recovery',['Phase detectors','CDR loop behaviour','Jitter tracking','Phase interpolation','Clock generation and distribution']],
  ['Calibration: why adaptation is needed for',['CTLE settings','DFE taps','Offsets','Timing','Process variation','Channel changes']]]},
-{n:16,name:'High-speed project: TIA',br:'hs',x:60,r:8,pre:[9,15],why:'A photodiode TIA ties your sensor work, Lightmatter photonics and optical links together. CTLE, CML TX with FFE, a fast comparator or a PLL/CDR block are alternatives.',crs:[],
+{n:16,name:'High-speed project: TIA',br:'hs',x:60,r:8,pre:[9,15],why:'Choose one block and take it deeply through the complete flow. The photodiode TIA is the best choice for you.',info:[['Options, strongest first',['Photodiode TIA (best choice)','CTLE','CML transmitter with FFE','High-speed comparator','PLL or CDR subsystem']],['Why the TIA',['Builds on your sensor-interface experience','Ties to Lightmatter photonics','Pure analog transistor design','Sits at the front of optical links','Maps onto NVIDIA\u2019s high-speed interconnect work']]],
  g:[['Specify',['Transimpedance gain','Bandwidth','Input capacitance','Input-referred current noise','Maximum photodiode current','Output swing','Power','Stability','PVT performance']],
  ['Complete flow',['Schematic design and verification','Layout','Extraction','Post-layout verification and spec table']]]},
-{n:17,name:'Lab characterisation',br:'lab',x:14,r:2,pre:[2],why:'Your Archer and Lightmatter experience is a differentiator here.',crs:[],
+{n:17,name:'Lab characterisation',br:'lab',x:14,r:2,pre:[2],why:'Your Archer and Lightmatter experience is a differentiator here.',
  flow:['Hand calculation','Schematic sim','Post-layout sim','Measurement'],
  g:[['Instruments',['Oscilloscope','Spectrum analyser','Signal generator','Network analyser','Power supply and DMM','Semiconductor parameter analyser, if available','Bit-error-rate tester, if available']],
  ['Understand',['Probe and cable loading','Calibration','Measurement bandwidth','Noise floor','Instrument accuracy','De-embedding','Grounding','Repeatability','Measurement uncertainty']]]},
-{n:18,name:'Silicon validation at Lightmatter',br:'lab',x:14,r:3,pre:[3,17],why:'Summer 2027. Not a substitute for transistor design, but proof you know how silicon differs from simulation.',crs:[],
+{n:18,name:'Silicon validation at Lightmatter',br:'lab',x:14,r:3,pre:[3,17],why:'Summer 2027. Not a substitute for transistor design, but proof you know how silicon differs from simulation.',
  g:[['Seek experience with',['Electrical and optical characterisation','PVT measurements','Automated instrumentation','Pre-stress/post-stress comparisons','Measurement uncertainty','Failure reproduction','Root-cause analysis','Simulation-to-measurement correlation','Device degradation','Collaboration with analog and SerDes designers']]]},
-{n:19,name:'Tape-out',br:'lab',x:40,r:9,pre:[10,16],why:'May land after Summer 2028 recruiting, so earlier post-layout projects carry the first applications.',crs:[],
+{n:19,name:'Tape-out',br:'lab',x:40,r:9,pre:[10,16],why:'May land after Summer 2028 recruiting, so earlier post-layout projects carry the first applications.',
  g:[['A strong tape-out includes',['Clear ownership of a block','Quantitative specifications','Architecture justification','Hand calculations','Schematic verification','PVT corners','Monte Carlo yield','Layout','DRC and LVS','Parasitic extraction','Post-layout closure','ESD, pad and load considerations','Measurement plan','Fabricated-silicon characterisation']]]},
-{n:20,name:'Internship ready',br:'goal',x:74,r:9,pre:[9,16,18],goal:1,why:'Strong fundamentals, transistor-level designs you own, the full IC flow, and reasoning through unfamiliar problems out loud.',crs:[],
+{n:20,name:'Internship ready',br:'goal',x:74,r:9,pre:[9,16,18],goal:1,why:'Strong fundamentals, transistor-level designs you own, the full IC flow, and reasoning through unfamiliar problems out loud.',
  g:[['Ready when',['Applications sent to every target by October 2027','At least one post-layout project on the résumé','Interview mastery list fully ticked','Readiness standard fully ticked']]]}
 ];
 
@@ -313,17 +322,107 @@ const PHASES=[
  ['Summer 2028','Internship',[2028,6],[2028,9],'goal','Analog/mixed-signal internship',[]],
  ['Fall 2028','Tape out and graduate',[2028,8],[2028,12],'lab','Tape out, apply for new-grad roles, graduate in December',[19]]
 ];
-const COURSES=[
- [C101,'Engineering Electromagnetics','Maxwell\u2019s equations, waves and transmission lines. This is your head start on characteristic impedance, reflections and termination, which become CTLE and channel intuition later. Do the Stage 13 checklist alongside the course.',[13,1,14]],
- [C115,'Analog Electronic Circuits II','The core of this quarter. Multistage and differential amplifiers, current mirrors, frequency response, feedback and op-amps line up almost exactly with stages 4 to 7. Work each stage\u2019s checklist alongside lectures, and go past the course on g\u2098/I\u1d05 sizing, noise and mismatch, which interviews push harder than most homework.',[4,5,6,7,3]],
- [C115D,'Analog design capstone studio','Your chance to build what 115B teaches in Cadence, for credit. Push the project toward a differential amplifier or OTA with real specs, so it becomes rung 3 or 4 of the ladder rather than a one-off.',[8,4,5,9]]
-];
 const LADDER=[['RC/RLC filter and bench measurement',2],['Common-source amplifier',4],['Current mirror and differential pair',5],['Two-stage OTA through post-layout extraction',9],['TIA, CTLE or CML transmitter through post-layout extraction',16],['Tape-out block',19],['Fabricated-silicon characterisation',19]];
 const RESUME=[['By Fall 2027',['CMOS transistor-level design','Cadence Virtuoso and Spectre','Noise and stability analysis','PVT and Monte Carlo analysis','Layout, DRC, LVS and PEX','Python automation','Semiconductor characterisation at Lightmatter','One complete post-layout analog project']],['By Fall 2028',['High-speed mixed-signal project','Tape-out','Analog internship','Silicon measurement, if available']]];
 const IV=[['Devices and stages',['MOSFET operating regions','g\u2098, r\u2092, body effect and capacitances','Common-source amplifier','Source follower','Current mirror','Differential pair','Cascode']],['Feedback, noise, architecture',['Feedback','Poles and zeros','Stability and phase margin','Slew rate and settling','Thermal and flicker noise','Mismatch','Op-amp architecture','Comparators']],['Mixed-signal and high-speed',['Sampling and aliasing','ADC/DAC basics','PLL fundamentals','Transmission-line reflections','Eye diagrams','Jitter','CTLE, DFE, FFE and CDR','Your design project in exhaustive detail']]];
 const READY=[['Design',['Derive circuit behaviour without simulation','Predict simulation results before running them','Design from numerical specifications','Explain every transistor in your circuit','Defend your topology and sizing decisions']],['Verification and silicon',['Complete layout and extracted verification','Explain the worst PVT and mismatch cases','Describe what changed after layout','Design a realistic silicon measurement plan','Reason aloud when shown an unfamiliar circuit']]];
 const PRI=[['Analog transistor design',45,'core'],['Cadence and layout',20,'tool'],['High-speed and SerDes concepts',15,'hs'],['Project documentation and interview practice',10,'mixed'],['Automation, Verilog-A and lab skills',10,'lab']];
-const TARGETS=['NVIDIA mixed-signal design','NVIDIA NVLink/SerDes','Apple analog/mixed-signal','Broadcom SerDes','Marvell high-speed analog','Lightmatter analog design','Qualcomm mixed-signal PHY','ADI and TI analog design'];
+const PLAN=[
+ ['Winter 2027','January to March 2027',['MOSFET fundamentals','Single-transistor amplifiers','Current mirrors','Differential pairs','Feedback and frequency response','Cadence basics'],'Schematic-level differential amplifier',[3,4,5,6,8]],
+ ['Spring 2027','April to June 2027',['Op-amp architectures','Stability and compensation','Noise and mismatch','PVT and Monte Carlo','Layout, DRC, LVS and extraction'],'Complete OTA with post-layout results',[5,6,7,9,10]],
+ ['Summer 2027','Lightmatter',['Lightmatter Q&R work','Device characterisation','Reliability testing','Automation','Network with analog, photonics and SerDes engineers','Keep analog fundamentals warm'],'Silicon validation experience on the résumé',[17,18]],
+ ['Apply','August to October 2027',['NVIDIA mixed-signal design','NVIDIA NVLink/SerDes','Apple analog/mixed-signal','Broadcom SerDes','Marvell high-speed analog','Lightmatter analog design','Qualcomm mixed-signal PHY','ADI/TI analog design'],'Every application sent. Do not wait for the tape-out',[9,20]],
+ ['Fall 2027','September to December 2027',['Transmission lines','High-speed communications','SerDes architecture','Begin the high-speed analog project'],'High-speed project under way',[13,14,15,16]],
+ ['Winter–Spring 2028','January to June 2028',['Finish the TIA, CTLE or CML project','Begin tape-out design','Practise NVIDIA technical interviews'],'Post-layout high-speed block',[16,19,20]],
+ ['Summer 2028','June to September 2028',['Complete an analog/mixed-signal internship'],'Internship',[20]],
+ ['Fall 2028','September to December 2028',['Tape out','Apply for new-graduate roles','Graduate in December 2028'],'Tape-out and new-grad offers',[19]]
+];
+
+// Extra depth per stage: hrs = rough study-hour estimate, eq = more hand-calc equations,
+// q = practice / interview questions (checkable), pit = common traps, res = resources.
+const R=String.raw;
+const EXTRA={
+1:{hrs:30,eq:[R`V_{\mathrm{rms}}=\sqrt{\frac{1}{T}\int_0^T v^2(t)\,dt}`,R`v(t)=V_f+(V_i-V_f)\,e^{-t/\tau},\quad \tau=RC`,R`t_r\,(10\text{–}90\%)\approx 2.2\tau=\frac{0.35}{f_{-3\mathrm{dB}}}`],
+ q:['Sketch Bode magnitude and phase for H(s)=10 / ((1+s/10³)(1+s/10⁵))','Rise time of a single-pole system with f₋₃dB = 100 MHz (about 3.5 ns)','Why a pole gives −3 dB but −45° at f_p, and −90° well above it','RMS of a sine (peak A), a ±A square wave and a triangle (peak A)','Two independent Gaussian noise sources σ₁ and σ₂ add to what σ?','Convolve a rectangular pulse with an RC impulse response by hand'],
+ pit:['Mixing hertz and radians per second','Adding noise voltages instead of noise powers'],
+ res:['Oppenheim and Willsky, Signals and Systems','Lathi, Linear Systems and Signals','3Blue1Brown, Essence of Linear Algebra (video series)']},
+2:{hrs:40,eq:[R`\omega_0=\frac{1}{\sqrt{LC}},\qquad Q_{\text{series}}=\frac{1}{R}\sqrt{\frac{L}{C}}`,R`E_C=\tfrac12 CV^2,\qquad E_L=\tfrac12 LI^2`],
+ q:['Thévenin equivalent of a 10 kΩ/10 kΩ divider, then its output with a 1 kΩ load','10 kΩ and 1 nF low-pass: f₋₃dB, and what a 10 kΩ load does to it','Why a step into a series RLC rings, and what sets overshoot','Energy in 1 µF at 5 V (12.5 µJ)','Why a 10 pF scope probe can shift a measured filter response'],
+ pit:['Forgetting source and load impedance when quoting gain','Ignoring probe and cable capacitance on the bench'],
+ res:['Nilsson and Riedel, Electric Circuits','Agarwal and Lang, Foundations of Analog and Digital Electronic Circuits','Digilent WaveForms network analyser on the Analog Discovery 2']},
+3:{hrs:60,eq:[R`I_D=\tfrac12\mu_nC_{ox}\tfrac{W}{L}(V_{GS}-V_{TH})^2(1+\lambda V_{DS})`,R`g_m=\frac{2I_D}{V_{ov}}=\sqrt{2\mu_nC_{ox}\tfrac{W}{L}I_D},\qquad r_o\approx\frac{1}{\lambda I_D}`,R`\text{weak inversion: } I_D\propto e^{V_{GS}/nV_T}\Rightarrow \frac{g_m}{I_D}=\frac{1}{nV_T}`,R`f_T\approx\frac{g_m}{2\pi(C_{gs}+C_{gd})}`,R`I=I_S\left(e^{V/V_T}-1\right),\quad V_T=\frac{kT}{q}\approx 26\ \mathrm{mV}`],
+ q:['Why g_m/I_D peaks in weak inversion, and its limit (about 25–30 S/A)','Double W at fixed I_D: what happens to g_m, V_ov and C_gs?','Double L at fixed W/L: what happens to r_o, intrinsic gain and f_T?','V_TH and mobility both fall with temperature: what is the zero-TC bias point?','What Pelgrom says a 4× area increase does to σ(ΔV_TH) (halves it)','Why FinFET widths come in discrete steps'],
+ pit:['Using the square law for short-channel devices','Forgetting that C_gd is Miller-multiplied'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits, ch. 2','Pierret, Semiconductor Device Fundamentals','Tsividis and McAndrew, Operation and Modeling of the MOS Transistor','Jespers and Murmann, Systematic Design of Analog CMOS Circuits (g_m/I_D)']},
+4:{hrs:50,eq:[R`A_{v,\mathrm{SF}}=\frac{g_mR_S}{1+(g_m+g_{mb})R_S}`,R`R_{in,\mathrm{CG}}\approx\frac{1}{g_m+g_{mb}}`,R`R_{out,\mathrm{cascode}}\approx(g_{m2}+g_{mb2})\,r_{o2}\,r_{o1}`,R`C_{in,\mathrm{Miller}}\approx C_{gs}+C_{gd}(1+|A_v|)`],
+ q:['CS stage with a diode-connected load: gain in terms of W/L ratios','Why source-follower gain is below 1, and what body effect does to it','Poles of a CS stage driven from R_S with C_gd present','Why a cascode raises R_out but costs headroom','Design: 1.8 V supply, gain 20, 100 MHz BW, 1 pF load. What g_m and current?'],
+ pit:['Memorising gain formulas without a picture of the current','Forgetting r_o of the load device'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits, ch. 3','Sedra and Smith, Microelectronic Circuits','Razavi\u2019s analog circuit lecture videos on YouTube','Sheikholeslami, \u201cCircuit Intuitions\u201d column, IEEE Solid-State Circuits Magazine']},
+5:{hrs:70,eq:[R`A_{d,\,5T}=g_{m1}\,(r_{o2}\parallel r_{o4})`,R`\mathrm{CMRR}=\left|\frac{A_d}{A_{cm}}\right|`,R`V_{REF}=V_{BE}+K\,V_T\ln n\quad\text{(bandgap)}`],
+ q:['Why a 5-transistor OTA has systematic offset','Input common-mode range of an NMOS pair with a PMOS mirror load','Why a beta multiplier needs a start-up circuit','Telescopic versus folded cascode: swing, gain, power and noise','Why a fully differential amplifier needs CMFB','StrongARM latch: what sets the regeneration time constant (C/g_m)?','Pick a topology for 60 dB gain, 1 V swing, 1.2 V supply, and defend it'],
+ pit:['Starting from transistor sizes instead of specs','Forgetting start-up in self-biased circuits'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits, ch. 4, 5, 9 and 11','Carusone, Johns and Martin, Analog Integrated Circuit Design','Baker, CMOS Circuit Design, Layout, and Simulation']},
+6:{hrs:50,eq:[R`\mathrm{GBW}\approx\frac{g_{m1}}{2\pi C_c}`,R`z_{\mathrm{RHP}}=\frac{g_{m2}}{C_c},\qquad R_z=\frac{1}{g_{m2}}\text{ cancels it}`,R`\mathrm{PM}\approx 90^\circ-\arctan\frac{\mathrm{GBW}}{f_{p2}}`,R`\mathrm{SR}=\frac{I_{\mathrm{tail}}}{C_c}`],
+ q:['Step-response overshoot at 45° versus 60° phase margin','Why Miller compensation splits the poles','How a nulling resistor removes the RHP zero','Slewing versus linear settling: which dominates a large step?','Why the unity-gain buffer is the hardest case for stability','Read loop gain and phase margin from a stb analysis'],
+ pit:['Checking stability only at the nominal corner','Confusing open-loop and loop-gain plots'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits, ch. 8 and 10','Gray, Hurst, Lewis and Meyer, Analysis and Design of Analog Integrated Circuits, ch. 8–9','Allen and Holberg, CMOS Analog Circuit Design, two-stage compensation']},
+7:{hrs:40,eq:[R`\overline{v_n^2}=\frac{kT}{C}`,R`\overline{v_n^2}_{1/f}=\frac{K}{C_{ox}WL}\cdot\frac{1}{f}`,R`\sigma_{\text{total}}=\sqrt{\sigma_1^2+\sigma_2^2+\cdots}`],
+ q:['kT/C noise on 1 pF at 300 K (about 64 µV rms)','Which devices dominate input-referred noise in a 5T OTA, and how to shrink the load\u2019s share','Integrate thermal plus 1/f noise from 1 Hz to 1 MHz with a 10 kHz corner','Why chopping removes offset and 1/f noise','How many Monte Carlo runs you need before quoting a 3σ yield'],
+ pit:['Quoting noise without a bandwidth','Trusting one Monte Carlo seed'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits, ch. 7','Sansen, Analog Design Essentials','Analog Devices MT-series noise tutorials']},
+8:{hrs:60,
+ q:['Set up a stb analysis to read loop gain and phase margin','Generate g_m/I_D, f_T and g_m·r_o charts for NMOS and PMOS at several L','Script ADE results into a pass/fail specification table','Run a 5-corner by 3-temperature sweep and find the worst case'],
+ pit:['Running a simulation without writing the expected answer first','Ideal sources and loads hiding headroom problems'],
+ res:['Your school\u2019s Cadence lab tutorials and PDK','Open-source practice path: Xschem + ngspice with the SkyWater SKY130 or GF180 PDK','Python (numpy, pandas, matplotlib) for result processing']},
+10:{hrs:50,
+ q:['Draw a common-centroid pattern for a diff pair and explain it','Why dummy devices go at array ends','What LVS checks that DRC does not','Extracted GBW dropped 15%: where do you look first?','Size a wire for electromigration at 2 mA'],
+ pit:['Routing sensitive nets next to clocks','Asymmetric routing on differential paths'],
+ res:['Hastings, The Art of Analog Layout','Saint and Saint, IC Mask Design','Magic or KLayout with SKY130 for open-source practice']},
+9:{hrs:120,
+ q:['Walk through your spec table and justify every number','Which corner is worst for phase margin, and why?','What changed after extraction, and how you fixed it','Explain the role of every transistor in your OTA'],
+ pit:['Sizing before allocating gain and poles','Stopping at schematic-level results'],
+ res:['Allen and Holberg, CMOS Analog Circuit Design, two-stage design procedure','Jespers and Murmann, g_m/I_D design examples','Razavi, Design of Analog CMOS Integrated Circuits, ch. 9']},
+12:{hrs:40,eq:[R`P_{\mathrm{dyn}}=\alpha\,C\,V_{DD}^2\,f`,R`t_p\approx 0.69\,R_{eq}C_L`],
+ q:['Why a synchroniser uses two flip-flops','How you fix a setup violation versus a hold violation','Write a Verilog-A op-amp with finite gain, GBW and output limits','Draw the CMOS inverter VTC and mark the noise margins'],
+ pit:['Clock-domain crossings without synchronisers','Behavioural models with no non-idealities'],
+ res:['Rabaey, Chandrakasan and Nikolić, Digital Integrated Circuits','Weste and Harris, CMOS VLSI Design','Kundert and Zinke, The Designer\u2019s Guide to Verilog-AMS']},
+11:{hrs:50,eq:[R`\mathrm{ENOB}=\frac{\mathrm{SINAD}-1.76}{6.02}`,R`\mathrm{SNR}_{\text{jitter}}=-20\log_{10}(2\pi f_{in}\sigma_t)`],
+ q:['How a SAR ADC\u2019s capacitive DAC works, and what limits its speed','Jitter needed for 10-bit SNR at a 1 GHz input','Why a charge-pump PLL is type II, and why its loop filter needs a zero','Define DNL and INL, and sketch a missing code','Flash versus SAR versus pipeline: speed, power, resolution'],
+ pit:['Ignoring aperture jitter at high input frequencies','Forgetting that the comparator\u2019s offset becomes ADC offset'],
+ res:['Razavi, Principles of Data Conversion System Design','Pelgrom, Analog-to-Digital Conversion','Razavi, Design of CMOS Phase-Locked Loops']},
+13:{hrs:40,eq:[R`Z_0=\sqrt{\frac{L'}{C'}},\qquad v_p=\frac{1}{\sqrt{L'C'}}`,R`\delta=\sqrt{\frac{2\rho}{\omega\mu}}\quad\text{(skin depth)}`],
+ q:['50 Ω line into 100 Ω: Γ and the reflected step for 1 V incident','When a trace needs transmission-line treatment (length versus rise time)','Loss at Nyquist on an S21 plot for 112 Gb/s PAM4 (28 GHz)','What a TDR trace looks like for a capacitive via'],
+ pit:['Treating an electrically long trace as lumped','Forgetting the package and bond wire'],
+ res:['Pozar, Microwave Engineering','Bogatin, Signal and Power Integrity, Simplified','Hall and Heck, Advanced Signal Integrity for High-Speed Digital Designs']},
+14:{hrs:30,eq:[R`\mathrm{BER}\approx\tfrac12\,\mathrm{erfc}\!\left(\frac{Q}{\sqrt2}\right),\quad Q\approx7.03\text{ at }10^{-12}`,R`TJ=DJ+2Q\cdot RJ_{\mathrm{rms}}`],
+ q:['56 Gb/s PAM4: baud rate and Nyquist frequency','Why a PAM4 eye is about one third the height of NRZ (−9.5 dB)','What BER 10⁻¹² means for Q, and for test time','Separate random and deterministic jitter on a bathtub curve'],
+ pit:['Confusing bit rate and symbol rate','Adding RJ linearly'],
+ res:['Razavi, Design of Integrated Circuits for Optical Communications','Hall and Heck, Advanced Signal Integrity for High-Speed Digital Designs']},
+15:{hrs:50,
+ q:['Where CTLE, FFE and DFE each fall short','Why a DFE cannot cancel pre-cursor ISI','Bang-bang versus linear CDR: jitter tolerance and transfer','Why the DFE first-tap feedback loop is timing-critical, and how loop unrolling helps','How background adaptation tracks temperature drift'],
+ pit:['Over-equalising and boosting noise and crosstalk','Ignoring the CDR when budgeting jitter'],
+ res:['Razavi, Design of Integrated Circuits for Optical Communications','ISSCC wireline tutorials and JSSC SerDes papers']},
+16:{hrs:120,eq:[R`Z_T\approx R_F\,\frac{A}{1+A}`,R`f_{-3\mathrm{dB}}\approx\frac{A+1}{2\pi R_FC_{in}}`],
+ q:['Trade transimpedance gain against bandwidth for a fixed C_in','Which noise sources dominate input-referred current noise?','How large photocurrent overloads the TIA, and how to handle it','Why the shunt-feedback TIA can peak, and how to compensate it'],
+ pit:['Ignoring photodiode and pad capacitance','Spec\u2019ing gain without the noise bandwidth'],
+ res:['Säckinger, Analysis and Design of Transimpedance Amplifiers for Optical Receivers','Razavi, Design of Integrated Circuits for Optical Communications']},
+17:{hrs:30,
+ q:['Why a long ground lead makes a fast edge ring','De-embed a test fixture from a measurement','Build an uncertainty budget for a gain measurement','Measure an amplifier\u2019s noise floor above the instrument\u2019s'],
+ pit:['Measuring the probe instead of the circuit','One measurement, no repeatability'],
+ res:['Tektronix and Keysight probing fundamentals application notes','Your Analog Discovery 2 for home-bench practice']},
+18:{
+ q:['Explain NBTI, HCI, TDDB and electromigration, and how stress tests accelerate them','Correlate a measured drift with a simulation corner','Write an automated test that logs PVT data with metadata'],
+ pit:['Changing two things at once while debugging','No pre-stress baseline'],
+ res:['JEDEC reliability test concepts (HTOL, temperature cycling)','Your Lightmatter team\u2019s test procedures']},
+19:{
+ q:['Defend your block\u2019s specs and architecture in 10 minutes','Show the post-layout closure table','Present a measurement plan with expected values and test setup'],
+ pit:['No measurement plan until silicon arrives','No ESD or pad loading in simulation'],
+ res:['Your school\u2019s tape-out shuttle or research group','SKY130 or GF180 open PDKs for practice blocks']},
+20:{
+ q:['Mock interview: explain your OTA end to end in 10 minutes','Mock interview: analyse an unfamiliar circuit on a whiteboard','Mock interview: one SerDes system question (CTLE, DFE, CDR)'],
+ res:['Razavi\u2019s analog design lectures on YouTube for review','Past ISSCC and JSSC papers from the teams you apply to']}
+};
+S.forEach(s=>{const x=EXTRA[s.n];if(!x)return;s.hrs=x.hrs;s.pit=x.pit;s.res=x.res;if(x.eq)s.eq=(s.eq||[]).concat(x.eq);if(x.q)s.g.push(['Practice and interview questions',x.q])});
 
 const byN={};S.forEach(s=>{byN[s.n]=s;s.ids=[];s.g.forEach((g,gi)=>g[1].forEach((_,ii)=>s.ids.push(`s${s.n}-${gi}-${ii}`)))});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -351,7 +450,7 @@ const unlocked=s=>s.pre.every(p=>pctOf(byN[p])>=.5);
 const treeEl=document.getElementById('treeEl'),svg=document.getElementById('edges');
 const ROW=104,TOP=26;
 treeEl.style.height=(TOP+10*ROW+20)+'px';
-treeEl.insertAdjacentHTML('beforeend',S.map(s=>`<button class="node${s.goal?' goal':''}" id="node-${s.n}" data-n="${s.n}" style="--b:${col(s.br)};left:calc(86px + (100% - 172px)*${(s.x-14)/72});top:${TOP+s.r*ROW}px">${s.crs.length?`<span class="crs">${esc(s.crs.map(c=>c.replace('ECE ','')).join(' · '))}</span>`:''}<small>${s.goal?'Goal':'Stage '+s.n}</small><strong>${esc(s.name)}</strong><span class="bar"><i></i></span></button>`).join(''));
+treeEl.insertAdjacentHTML('beforeend',S.map(s=>`<button class="node${s.goal?' goal':''}" id="node-${s.n}" data-n="${s.n}" style="--b:${col(s.br)};left:calc(86px + (100% - 172px)*${(s.x-14)/72});top:${TOP+s.r*ROW}px"><small>${s.goal?'Goal':'Stage '+s.n}</small><strong>${esc(s.name)}</strong><span class="bar"><i></i></span></button>`).join(''));
 document.getElementById('legend').innerHTML=Object.keys(BR).filter(k=>k!=='goal').map(k=>`<span><i style="background:${col(k)}"></i>${BR[k][0]}</span>`).join('');
 function drawEdges(){
   const W=treeEl.clientWidth;let h='';
@@ -379,10 +478,13 @@ function renderPanel(){
   const pre=s.pre.map(n=>byN[n]);
   panel.style.setProperty('--b',col(s.br));
   panel.innerHTML=`<div class="ph"><small>${s.goal?'Goal':'Stage '+s.n} · ${BR[s.br][0]} · ${Math.round(p*100)}% done</small><h2>${esc(s.name)}</h2><p>${esc(s.why)}</p>
-   <div class="chips">${s.crs.map(c=>`<span class="chip c">${esc(c)}</span>`).join('')}${pre.length?pre.map(q=>`<span class="chip">Needs: ${esc(q.name)} ${Math.round(pctOf(q)*100)}%</span>`).join(''):''}</div></div>
+   <div class="chips">${s.hrs?`<span class="chip">About ${s.hrs} study hours</span>`:''}${pre.length?pre.map(q=>`<span class="chip">Needs: ${esc(q.name)} ${Math.round(pctOf(q)*100)}%</span>`).join(''):''}</div></div>
    <div class="pb">${s.eq?`<h3>Key equations</h3>`+s.eq.map(e=>`<div class="eq">${tex(e)}</div>`).join(''):''}
+   ${s.info?s.info.map(f=>`<h3>${esc(f[0])}</h3><ul class="info">${f[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):''}
    ${s.flow?`<h3>Signal chain</h3><div class="flow">${s.flow.map(f=>`<span>${esc(f)}</span>`).join('<b>→</b>')}</div>`:''}
    ${s.g.map((g,gi)=>`<h3>${esc(g[0])}<span>${g[1].filter((_,ii)=>state.done[`s${s.n}-${gi}-${ii}`]).length}/${g[1].length}</span></h3><ul class="ck">${g[1].map((it,ii)=>{const id=`s${s.n}-${gi}-${ii}`;return `<li><label><input type="checkbox" data-id="${id}" ${state.done[id]?'checked':''}><span>${esc(it)}</span></label></li>`}).join('')}</ul>`).join('')}
+   ${s.pit?`<h3>Common traps</h3><ul class="info">${s.pit.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
+   ${s.res?`<h3>Resources</h3><ul class="info">${s.res.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    <h3>Notes</h3><textarea id="note-${s.n}" data-note="${s.n}" placeholder="Resources, open questions, sim results…">${esc(state.notes[s.n]||'')}</textarea></div>`;
 }
 function select(n,scroll){
@@ -399,6 +501,7 @@ const ORDER=[1,2,3,4,8,5,6,17,12,7,10,9,13,14,18,11,15,16,19,20];
 function renderTop(){
   const all=S.flatMap(s=>s.ids);const d=all.filter(i=>state.done[i]).length;
   document.getElementById('pct').textContent=Math.round(d/all.length*100)+'%';
+  document.getElementById('hrsLeft').textContent=Math.round(S.reduce((a,s)=>a+(s.hrs||0)*(1-pctOf(s)),0)).toLocaleString();
   document.getElementById('stDone').textContent=S.filter(s=>!s.goal&&pctOf(s)===1).length+'/19';
   const nx=ORDER.map(n=>byN[n]).find(s=>pctOf(s)<1&&unlocked(s))||byN[20];
   document.getElementById('next').innerHTML=`<span>Recommended next: <strong>${nx.goal?'':'Stage '+nx.n+', '}${esc(nx.name)}</strong> (${Math.round(pctOf(nx)*100)}% done)</span><button data-go="${nx.n}">Open it</button>`;
@@ -409,9 +512,6 @@ const dd=Math.ceil((appDate-new Date(now.getFullYear(),now.getMonth(),now.getDat
 document.getElementById('days').textContent=dd>0?dd:'Open';
 if(dd<=0)document.getElementById('daysL').textContent='applications are open';
 
-// ---------- courses ----------
-document.getElementById('courses').innerHTML=COURSES.map(c=>`<div class="course"><h3>${esc(c[0])}</h3><div class="t">${esc(c[1])}</div><p>${esc(c[2])}</p><div class="links">${c[3].map(n=>`<button data-go="${n}">Stage ${n}: ${esc(byN[n].name)}</button>`).join('')}</div></div>`).join('');
-document.getElementById('courses').addEventListener('click',e=>{const g=e.target.dataset.go;if(g){select(+g);document.getElementById('tree').scrollIntoView()}});
 
 // ---------- timeline ----------
 {const t0=new Date(2026,11,1),t1=new Date(2029,0,1),span=t1-t0;const pos=d=>((d-t0)/span*100).toFixed(2);
@@ -423,12 +523,13 @@ document.getElementById('courses').addEventListener('click',e=>{const g=e.target
 
 // ---------- lists ----------
 function ckList(arr,pfx){return arr.map((g,gi)=>`<div class="box"><h3>${esc(g[0])}<span data-cnt="${pfx}-${gi}"></span></h3><ul class="ck">${g[1].map((it,ii)=>`<li><label><input type="checkbox" data-x="${pfx}-${gi}-${ii}"><span>${esc(it)}</span></label></li>`).join('')}</ul></div>`).join('')}
+document.getElementById('planEl').innerHTML=PLAN.map((p,i)=>`<div class="box"><h3>${esc(p[0])}<span data-cnt="ph-${i}"></span></h3><div class="t">${esc(p[1])}</div><ul class="ck">${p[2].map((it,j)=>`<li><label><input type="checkbox" data-x="ph-${i}-${j}"><span>${esc(it)}</span></label></li>`).join('')}</ul><p class="dl"><b>Deliverable:</b> ${esc(p[3])}</p><div class="links">${p[4].map(n=>`<button data-go="${n}">${byN[n].goal?'Goal':'Stage '+n}: ${esc(byN[n].name)}</button>`).join('')}</div></div>`).join('');
+document.body.addEventListener('click',e=>{const b=e.target.closest('.links button');if(b){select(+b.dataset.go);document.getElementById('tree').scrollIntoView()}});
 document.getElementById('resumeEl').innerHTML=ckList(RESUME,'res');
 document.getElementById('ivEl').innerHTML=ckList(IV,'iv');
 document.getElementById('readyEl').innerHTML=ckList(READY,'rdy');
 document.getElementById('ladderEl').innerHTML=LADDER.map((l,i)=>`<div class="rung" id="rung-${i}"><span class="n">${i+1}</span><label><input type="checkbox" data-x="lad-${i}"><span>${esc(l[0])}</span></label><em>Stage ${l[1]}</em></div>`).join('');
 document.getElementById('priEl').innerHTML=PRI.map(p=>`<div><span>${esc(p[0])}</span><strong>${p[1]}%</strong><span class="b"><i style="width:${p[1]/45*100}%;background:${col(p[2])}"></i></span></div>`).join('');
-document.getElementById('targets').innerHTML=TARGETS.map(t=>`<span>${esc(t)}</span>`).join('');
 function paintLists(){
   document.querySelectorAll('[data-x]').forEach(i=>{i.checked=!!state.done[i.dataset.x]});
   document.querySelectorAll('[data-cnt]').forEach(c=>{const k=c.dataset.cnt;const ins=[...document.querySelectorAll(`[data-x^="${k}-"]`)];c.textContent=ins.filter(i=>i.checked).length+'/'+ins.length});
