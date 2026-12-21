@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analog IC skill tree</title>
-<meta name="claude:search" content="An interactive skill tree for learning analog and mixed-signal IC design, from circuit math through transistor amplifiers, Cadence layout, SerDes and tape-out. Click a stage node to open its checklist of topics, mastery checks, equations and projects, and tick items off to light up the tree. Includes a two-year timeline, project ladder, résumé checklist and interview prep list. Looks like a game tech tree drawn as an engineering datasheet.">
+<meta name="claude:search" content="An interactive skill tree for learning analog and mixed-signal IC design, from circuit math through transistor amplifiers, Cadence layout, SerDes and tape-out. Click a stage node to open its checklist of topics, mastery checks, equations and projects, and tick items off to light up the tree. Includes example spec targets, optional side quests, a timeline through a master's degree, project ladder, résumé checklist and interview prep list. Looks like a game tech tree drawn as an engineering datasheet.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
@@ -14,7 +14,7 @@
 --zone:light-dark(#eef2ff,#121831);--line:light-dark(#d5dcef,#252d4d);--strip:light-dark(#1240e0,#1238c4);
 --card:light-dark(#ffffff,#0f1428);
 --c-found:light-dark(#1240e0,#5b82ff);--c-core:light-dark(#d9411e,#ff7650);--c-tool:light-dark(#0a8a78,#2fd1b6);
---c-mixed:light-dark(#6b3fd6,#a98bff);--c-hs:light-dark(#b87800,#f2b53a);--c-lab:light-dark(#3d4452,#b8c0d4);--c-goal:light-dark(#0b0d12,#e9ecf5)}
+--c-mixed:light-dark(#6b3fd6,#a98bff);--c-hs:light-dark(#b87800,#f2b53a);--c-lab:light-dark(#3d4452,#b8c0d4);--c-goal:light-dark(#0b0d12,#e9ecf5);--c-opt:light-dark(#b0186a,#ff7ab8)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
@@ -54,6 +54,8 @@ html{scroll-padding-top:64px}
 .node.done{background:var(--b);color:#fff}
 .node.done small{color:#fff}.node.done .bar{background:rgba(255,255,255,.35)}.node.done .bar i{background:#fff}
 .node.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--b) 35%,transparent)}
+.side{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));margin-top:10px}.side .node{position:relative;transform:none;left:auto;width:auto;border-style:dotted}.side .node:hover{transform:translateY(-2px)}.side .node.done{border-style:solid}.sideh{font-size:20px;margin:22px 0 2px}
+table.spec{width:100%;border-collapse:collapse;font-size:14px;margin:4px 0}table.spec th{text-align:left;font-weight:600;padding:5px 10px 5px 0;width:40%;vertical-align:top;border-bottom:1px solid var(--line)}table.spec td{padding:5px 0;border-bottom:1px solid var(--line)}
 .node.goal{width:190px;border-width:3px}
 @media(prefers-reduced-motion:reduce){.node{transition:none}}
 aside{align-self:start}
@@ -137,7 +139,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 <header><div class="wrap">
   <div>
     <h1>Analog IC skill tree</h1>
-    <p>The complete path from basic circuit analysis to a competitive analog/mixed-signal or SerDes IC-design internship for Summer 2028. Applications open August to October 2027; graduation is December 2028.</p>
+    <p>The complete path from basic circuit analysis to a competitive analog/mixed-signal or SerDes IC-design internship for Summer 2028. Applications open August to October 2027. You graduate in December 2028 and go straight into a guaranteed UCLA MS in analog IC, which gives you a second shot at Summer 2029.</p>
   </div>
   <div class="stats">
     <div class="stat"><b id="pct">0%</b><span>of the tree</span></div>
@@ -155,6 +157,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
     <div class="next" id="next"></div>
     <div class="legend" id="legend"></div>
     <div class="treebox scroll"><div class="tree" id="treeEl"><svg id="edges" aria-hidden="true"></svg></div></div>
+    <h3 class="sideh">Optional side quests</h3><p class="note" style="margin-top:0">Extras I'd add to the plan, most important first. They don't count toward the main progress numbers.</p><div class="side" id="sideEl"></div>
     <p class="note">Hour estimates are rough guides, not targets. Solid nodes are mastered, dashed nodes still need their prerequisites half done.  Click any node to open its checklist.</p>
   </div>
   <aside><div class="panel" id="panel"></div></aside>
@@ -172,8 +175,8 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 </div></section>
 
 <section class="band" id="timeline"><div class="wrap">
-  <h2>Two years, eight phases</h2>
-  <p class="lede">The red line is today. Applications open before the tape-out, so the post-layout OTA from Spring 2027 has to carry the first round. The tape-out is finished by Spring 2028, and silicon comes back for validation in December 2028.</p>
+  <h2>Three years, from first principles to an MS</h2>
+  <p class="lede">The red line is today. Applications open before the tape-out, so the post-layout OTA from Spring 2027 has to carry the first round. The tape-out is finished by Spring 2028, and silicon comes back for validation in December 2028. The MS starts right after, with Summer 2029 as a second internship shot.</p>
   <div class="scroll"><div class="gantt" id="gantt"></div></div>
 </div></section>
 
@@ -226,7 +229,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
 <script>
 {
-const BR={found:['Foundations','--c-found'],core:['Analog core','--c-core'],tool:['Tools and layout','--c-tool'],mixed:['Mixed-signal','--c-mixed'],hs:['High-speed','--c-hs'],lab:['Lab and silicon','--c-lab'],goal:['Goal','--c-goal']};
+const BR={found:['Foundations','--c-found'],core:['Analog core','--c-core'],tool:['Tools and layout','--c-tool'],mixed:['Mixed-signal','--c-mixed'],hs:['High-speed','--c-hs'],lab:['Lab and silicon','--c-lab'],goal:['Goal','--c-goal'],opt:['Optional side quest','--c-opt']};
 
 // Stages. x = horizontal position in %, r = row. g = groups [title, items].
 const S=[
@@ -309,7 +312,7 @@ const S=[
 {n:19,name:'Tape-out',br:'lab',x:40,r:9,pre:[10,16],why:'Tape-out finished by Spring 2028, with silicon validation in December 2028. Applications in August to October 2027 come first, so the post-layout OTA carries that round, but the tape-out is done before the internship and is yours to discuss in later interviews and new-grad applications.',
  g:[['A strong tape-out includes',['Clear ownership of a block','Quantitative specifications','Architecture justification','Hand calculations','Schematic verification','PVT corners','Monte Carlo yield','Layout','DRC and LVS','Parasitic extraction','Post-layout closure','ESD, pad and load considerations','Measurement plan','Fabricated-silicon characterisation']]]},
 {n:20,name:'Internship ready',br:'goal',x:74,r:9,pre:[9,16,18],goal:1,why:'Strong fundamentals, transistor-level designs you own, the full IC flow, and reasoning through unfamiliar problems out loud.',
- g:[['Ready when',['Applications sent to every target by October 2027','At least one post-layout project on the résumé','Interview mastery list fully ticked','Readiness standard fully ticked']]]}
+ g:[['Ready when',['Applications sent to every target by October 2027','At least one post-layout project on the résumé','Interview mastery list fully ticked','Readiness standard fully ticked','Second shot lined up: Summer 2029 applications as an MS student']]]}
 ];
 
 const PHASES=[
@@ -320,7 +323,9 @@ const PHASES=[
  ['Fall 2027','High-speed theory',[2027,8],[2028,0],'hs','Transmission lines, comms, SerDes; start the high-speed project',[13,14,15,16]],
  ['Winter–Spring 2028','Finish TIA, complete tape-out',[2028,0],[2028,6],'hs','Tape-out done by end of Spring; interview practice',[16,19]],
  ['Summer 2028','Internship',[2028,6],[2028,9],'goal','Analog/mixed-signal internship',[]],
- ['Fall 2028','Silicon validation, graduate',[2028,8],[2028,12],'lab','Validate silicon in December, apply for new-grad roles, graduate',[19]]
+ ['Fall 2028','Silicon validation, graduate',[2028,8],[2028,12],'lab','Validate silicon in December, apply for Summer 2029, graduate',[19]],
+ ['MS, 2029','UCLA MS in analog IC',[2029,0],[2030,0],'core','Advisor\u2019s lab, graduate courses, thesis block',[21]],
+ ['Summer 2029','Second internship shot',[2029,5],[2029,8],'goal','Analog/SerDes internship as an MS student',[]]
 ];
 const LADDER=[['RC/RLC filter and bench measurement',2],['Common-source amplifier',4],['Current mirror and differential pair',5],['Two-stage OTA through post-layout extraction',9],['TIA, CTLE or CML transmitter through post-layout extraction',16],['Tape-out block, finished by Spring 2028',19],['Fabricated-silicon characterisation, December 2028',19]];
 const RESUME=[['By Fall 2027',['CMOS transistor-level design','Cadence Virtuoso and Spectre','Noise and stability analysis','PVT and Monte Carlo analysis','Layout, DRC, LVS and PEX','Python automation','Semiconductor characterisation at Lightmatter','One complete post-layout analog project']],['By Spring 2028',['High-speed mixed-signal project','Tape-out completed']],['By December 2028',['Analog internship','Silicon validation results']]];
@@ -331,11 +336,13 @@ const PLAN=[
  ['Winter 2027','January to March 2027',['MOSFET fundamentals','Single-transistor amplifiers','Current mirrors','Differential pairs','Feedback and frequency response','Cadence basics'],'Schematic-level differential amplifier',[3,4,5,6,8]],
  ['Spring 2027','April to June 2027',['Op-amp architectures','Stability and compensation','Noise and mismatch','PVT and Monte Carlo','Layout, DRC, LVS and extraction'],'Complete OTA with post-layout results',[5,6,7,9,10]],
  ['Summer 2027','Lightmatter',['Lightmatter Q&R work','Device characterisation','Reliability testing','Automation','Network with analog, photonics and SerDes engineers','Keep analog fundamentals warm'],'Silicon validation experience on the résumé',[17,18]],
- ['Apply','August to October 2027',['NVIDIA mixed-signal design','NVIDIA NVLink/SerDes','Apple analog/mixed-signal','Broadcom SerDes','Marvell high-speed analog','Lightmatter analog design','Qualcomm mixed-signal PHY','ADI/TI analog design'],'Every application sent. Do not wait for the tape-out',[9,20]],
+ ['Apply','August to October 2027',['NVIDIA mixed-signal design','NVIDIA NVLink/SerDes','Apple analog/mixed-signal','Broadcom SerDes','Marvell high-speed analog','Lightmatter analog design','Qualcomm mixed-signal PHY','ADI/TI analog design','List “M.S. Analog IC, UCLA (admitted)” on your résumé'],'Every application sent. Do not wait for the tape-out',[9,20]],
  ['Fall 2027','September to December 2027',['Transmission lines','High-speed communications','SerDes architecture','Begin the high-speed analog project'],'High-speed project under way',[13,14,15,16]],
  ['Winter–Spring 2028','January to June 2028',['Finish the TIA, CTLE or CML project','Complete tape-out design and post-layout verification','Practise NVIDIA technical interviews','Submit the tape-out by the end of Spring 2028'],'Post-layout high-speed block and a finished tape-out',[16,19,20]],
  ['Summer 2028','June to September 2028',['Complete an analog/mixed-signal internship'],'Internship',[20]],
- ['Fall 2028','September to December 2028',['Validate and characterise the fabricated silicon in December 2028','Apply for new-graduate roles','Graduate in December 2028'],'Silicon validation results and new-grad offers',[19,17]]
+ ['Fall 2028','September to December 2028',['Validate and characterise the fabricated silicon in December 2028','Apply for Summer 2029 internships, August to October 2028','Graduate in December 2028'],'Silicon validation results and Summer 2029 applications in',[19,17]],
+ ['UCLA MS','From Winter 2029',['Start the MS in your advisor\u2019s lab','Take the graduate analog IC sequence','Turn the tape-out and silicon results into your first MS-level result','Own a bigger block (e.g. a CTLE, CDR or ADC) toward a thesis'],'Thesis block and a stronger second application',[21,15,16]],
+ ['Summer 2029','Second internship shot',['Apply with the tape-out, silicon data and any Summer 2028 internship','Re-apply to NVIDIA mixed-signal and NVLink/SerDes','Ask your Summer 2028 team for a return offer or referral'],'Analog/SerDes internship as an MS student',[20]]
 ];
 
 // Extra depth per stage: hrs = rough study-hour estimate, eq = more hand-calc equations,
@@ -424,6 +431,71 @@ const EXTRA={
 };
 S.forEach(s=>{const x=EXTRA[s.n];if(!x)return;s.hrs=x.hrs;s.pit=x.pit;s.res=x.res;if(x.eq)s.eq=(s.eq||[]).concat(x.eq);if(x.q)s.g.push(['Practice and interview questions',x.q])});
 
+// Example targets (spec), named exercises (ex) and extra references per stage.
+const MORE={
+1:{ex:['Write a Python Bode plotter that takes poles and zeros and overlays your hand sketch','Simulate and measure an RC step on the Analog Discovery 2, then fit τ']},
+2:{spec:[['RC low-pass','f₋₃dB ≈ 10 kHz (1.6 kΩ, 10 nF)'],['Series RLC','f₀ ≈ 16 kHz (10 mH, 10 nF); Q = 1 to 10 with R = 1 kΩ to 100 Ω'],['Agreement','Hand calc, SPICE and bench within 5%']],
+ ex:['Bench-measure the RC and RLC filters with the AD2 network analyser and overlay all three curves']},
+3:{spec:[['Process','SKY130 or your course PDK'],['g_m/I_D sweep','5 to 25 S/A'],['Lengths','minimum, 0.5 µm and 1 µm'],['Charts','g_m·r_o, f_T and I_D/W versus g_m/I_D']],
+ ex:['Build g_m/I_D lookup tables for NMOS and PMOS and keep them for every later design','Measure a CD4007 MOSFET array on the AD2: extract V_TH, λ and body effect'],
+ res:['Razavi, Design of Analog CMOS Integrated Circuits (2nd ed.), ch. 17 on short-channel effects']},
+4:{spec:[['Supply','1.8 V'],['Gain','≥ 20 V/V (26 dB)'],['Bandwidth','≥ 50 MHz into C_L = 1 pF'],['Current','≤ 500 µA'],['Swing','≥ 0.8 Vpp'],['Sanity check','R_out ≈ 3.2 kΩ, g_m ≈ 6.3 mS, I_D ≈ 0.4 mA at g_m/I_D = 15']],
+ ex:['Design the CS amplifier above with g_m/I_D, then hit it in SPICE without hand-tuning','Repeat as a cascode and compare gain, swing and bandwidth'],
+ res:['Gray, Hurst, Lewis and Meyer, ch. 3 (single- and multiple-transistor amplifiers) and ch. 7 (frequency response)']},
+5:{spec:[['Cascode mirror','ratio error < 1% for V_out 0.3 to 1.5 V; R_out ≥ 1 MΩ'],['5T OTA','gain ≥ 30 dB, CMRR ≥ 60 dB, σ(offset) ≤ 2 mV'],['Beta multiplier','I_REF varies < 5% for VDD ±10%; start-up always works'],['StrongARM latch','1 GHz clock, σ(offset) ≤ 5 mV']],
+ ex:['Wide-swing cascode mirror with a compliance plot','5T OTA with a 200-run Monte Carlo offset histogram','Beta multiplier with start-up, swept across VDD and temperature','StrongARM latch with offset, kickback and metastability sims'],
+ res:['Carusone, Johns and Martin, ch. 3, 6 and 7 (mirrors, advanced opamps, comparators)','Gray, Hurst, Lewis and Meyer, ch. 4 (mirrors, active loads, references) and ch. 12 (fully differential opamps)']},
+6:{spec:[['Phase margin','≥ 60° at every corner'],['Gain margin','≥ 10 dB'],['Step response','overshoot < 10% in unity gain']],
+ ex:['Compensate a two-stage op-amp with C_c and a nulling resistor; plot PM against C_c','Measure overshoot against PM and compare to second-order theory'],
+ res:['Carusone, Johns and Martin, ch. 5 (opamp design and compensation)','Gray, Hurst, Lewis and Meyer, ch. 8 and 9']},
+7:{spec:[['Input noise','≤ 20 nV/√Hz at 1 MHz'],['1/f corner','≤ 100 kHz'],['Offset','σ ≤ 1 mV'],['Sampling noise','kT/C below ½ LSB of the target ADC']],
+ ex:['Noise budget table for your OTA showing each device\u2019s share','Transient-noise simulation of kT/C on a sampling switch'],
+ res:['Razavi (2nd ed.), ch. 14 on nonlinearity and mismatch','Gray, Hurst, Lewis and Meyer, ch. 11 (noise)']},
+8:{spec:[['Corners','TT, FF, SS, FS, SF'],['Temperature','−40, 27 and 125 °C'],['Supply','VDD ±10%'],['Total','45 PVT runs per spec'],['Monte Carlo','≥ 200 samples, report mean and σ']],
+ ex:['Build a reusable, parameterised testbench library you carry across projects']},
+10:{spec:[['Matching','common-centroid input pair and mirror'],['Checks','DRC and LVS clean'],['Closure','post-layout GBW within 10% of schematic']],
+ ex:['Lay out the 5T OTA, extract it, and explain every pre/post-layout difference'],
+ res:['Razavi (2nd ed.), ch. 19 (layout and packaging)']},
+9:{spec:[['Process / supply','180 nm-class, 1.8 V (scale to your PDK)'],['DC gain','≥ 70 dB'],['GBW','≥ 50 MHz with C_L = 2 pF'],['Phase margin','≥ 60° at all corners'],['Slew rate','≥ 30 V/µs'],['Settling','0.1% in ≤ 60 ns for a 1 V step'],['Output swing','0.2 to 1.6 V'],['Input CM range','0.5 to 1.3 V'],['Input noise','≤ 30 nV/√Hz at 1 MHz'],['Power','≤ 1 mW'],['Yield','≥ 99% across Monte Carlo']]},
+12:{ex:['Write SAR control logic in Verilog and co-simulate it with a Verilog-A comparator and DAC'],
+ spec:[['Timing','check setup/hold at the slow corner, hold at the fast corner']]},
+11:{spec:[['SAR ADC','8 bit, 50 MS/s, ENOB ≥ 7, |DNL|,|INL| ≤ 0.5 LSB'],['PLL','2 GHz output from a 50 MHz reference, rms jitter ≤ 1 ps']],
+ ex:['Python SAR ADC model with capacitor mismatch: plot DNL and INL','Behavioural charge-pump PLL in Python or Verilog-A: plot lock-in and loop response'],
+ res:['Carusone, Johns and Martin, ch. 12 to 15 (data converters)','Razavi, Design of Analog CMOS Integrated Circuits (2nd ed.), ch. 15 and 16 (oscillators, PLLs)']},
+13:{spec:[['Example','1 V step, 50 Ω line into 100 Ω: Γ = 1/3, reflected step 0.33 V'],['Rule of thumb','treat as a line once its delay exceeds about one sixth of the rise time']],
+ ex:['TDR on a long coax cable with the AD2: measure open, short and 50 Ω terminations','Derive the bounce diagram for a mismatched source and load']},
+14:{spec:[['112 Gb/s PAM4','56 GBd, Nyquist 28 GHz'],['NRZ BER','10⁻¹² (Q ≈ 7)'],['PAM4 with FEC','pre-FEC BER around 10⁻⁴ is typical']],
+ ex:['Python: PRBS-7 through a lossy channel, plot NRZ and PAM4 eyes side by side']},
+15:{spec:[['Example link','112 Gb/s PAM4 long reach, about 28 dB channel loss at Nyquist'],['CTLE','0 to 15 dB peaking'],['DFE','1 to 15+ taps']],
+ ex:['Do the optional SerDes link model in Python (below the tree)']},
+16:{spec:[['Process / rate','65 nm-class at 10 Gb/s (scale to 2.5–5 Gb/s in SKY130 or 180 nm)'],['Transimpedance','≥ 60 dBΩ (1 kΩ)'],['Bandwidth','≥ 7 GHz'],['Photodiode C','150 to 250 fF'],['Input noise','≤ 1.5 µA rms'],['Max photocurrent','1 mA peak-to-peak without overload'],['Peaking','≤ 1 dB'],['Power','≤ 10 mW']]},
+17:{ex:['Characterise a discrete CS amplifier board: gain, bandwidth and noise floor, with an uncertainty for each']},
+19:{spec:[['Design freeze','early Spring 2028'],['Tape-out done','end of Spring 2028'],['Silicon validated','December 2028']]}
+};
+S.forEach(s=>{const x=MORE[s.n];if(!x)return;if(x.spec)s.spec=x.spec;if(x.res)s.res=(s.res||[]).concat(x.res);if(x.ex)s.g.push(['Named exercises',x.ex])});
+S.forEach(s=>{if(s.res)s.res=s.res.map(t=>t.replace('Design of Analog CMOS Integrated Circuits, ch. 4, 5, 9 and 11','Design of Analog CMOS Integrated Circuits (2nd ed.), ch. 4, 5, 9 and 12'))});
+
+// Optional side quests: not counted in the main progress.
+const OPT=[
+{n:21,name:'Join a lab and pick your MS advisor',br:'opt',pre:[4,5],opt:1,hrs:20,why:'The highest-leverage move on this page, and doubly so with your MS guaranteed. Pick the lab you want to do your MS in now, so undergraduate research, the tape-out and your thesis are one continuous story. A lab also gives you Cadence, a real PDK, mentors and the letters internship applications lean on.',
+ spec:[['Target','in a lab by Spring 2027'],['Ask with','your Stage 4 and 5 work attached']],
+ g:[['Steps',['List UCLA faculty working on analog, mixed-signal, wireline or optical ICs','Read two recent papers from each','Take or audit the graduate analog IC course (EC ENGR 215A) if you can get in','Email three to five professors with your work attached, asking for an undergraduate research role','Join a lab','Get a block that is clearly yours to own','Confirm that advisor for your MS, so the work carries straight into it','Agree a tape-out and thesis direction with your advisor']]]},
+{n:22,name:'Open-source fallback flow',br:'opt',pre:[4],opt:1,hrs:25,why:'If Cadence or a PDK is hard to get, you can still do the full flow, including layout, DRC, LVS and extraction, with free tools. It also lets you publish your layouts, which an NDA PDK won\u2019t.',
+ g:[['Steps',['Install the IIC-OSIC-TOOLS container (Xschem, ngspice, Magic, KLayout, Netgen)','Simulate an inverter and a CS amp in Xschem + ngspice with SKY130 or GF180','Generate g_m/I_D tables for the PDK\u2019s 1.8 V NMOS and PMOS','Lay out a differential pair in Magic or KLayout and pass DRC','Pass LVS with Netgen and extract parasitics with Magic','Re-run the testbench on the extracted netlist']]]},
+{n:23,name:'Tape-out path',br:'opt',pre:[9],opt:1,hrs:10,why:'Settle where your Spring 2028 tape-out actually goes, early enough to make the shuttle deadline.',
+ info:[['Paths, best first',['Your research lab\u2019s multi-project wafer run (real process, mentors)','A department or university MPW program','A Tiny Tapeout analog slot (check the current shuttle schedule and cost)']]],
+ g:[['Steps',['Compare the three paths and their deadlines','Choose the path and the block by Fall 2027','Confirm the deadline gives a finished tape-out by the end of Spring 2028','Freeze the design and submit','Design the test PCB and measurement plan before silicon returns']]]},
+{n:24,name:'Weekly interview drills',br:'opt',pre:[4],opt:1,hrs:100,why:'Interviews reward fast, out-loud reasoning. Thirty minutes a few times a week from Winter 2027 compounds by Fall 2027.',
+ g:[['Weekly habits',['Three hand-analysis problems from Razavi end-of-chapter sets','Explain one circuit out loud for five minutes, recorded','One timed whiteboard derivation (e.g. two-stage OTA GBW and phase margin)','Keep an error log and redo missed problems a week later']],['Milestones',['Monthly mock interview with a peer or mentor from Summer 2027','A 1-, 5- and 20-minute version of your OTA project talk','A 1-, 5- and 20-minute version of your high-speed project talk']]]},
+{n:25,name:'Portfolio and write-ups',br:'opt',pre:[2],opt:1,hrs:30,why:'Recruiters skim; interviewers dig. A clean write-up per project serves both, and forces you to understand every number.',
+ g:[['For each ladder project',['Spec table with targets and results','Architecture choice and why','Hand calculations against simulation','Post-layout changes and fixes','Lessons and what you would do next']],['Publishing',['Put the write-ups on this site or repo','Keep commercial-PDK layouts and models private (NDA); publish open-PDK work freely','One-line résumé bullets with numbers (gain, GBW, power, area)']]]},
+{n:26,name:'SerDes link model in Python',br:'opt',pre:[14],opt:1,hrs:30,why:'A cheap way to show SerDes system understanding before you have a high-speed block: the same analysis SerDes architects do.',
+ g:[['Steps',['Load a public IEEE 802.3 channel S-parameter file and get the pulse response','Generate PRBS NRZ and PAM4 data','Add FFE, CTLE and DFE and plot eyes before and after','Sweep CTLE peaking and DFE taps to maximise eye height','Add random and deterministic jitter and draw a bathtub curve']]]},
+{n:27,name:'Conferences and referrals',br:'opt',pre:[3],opt:1,hrs:15,why:'Referrals move analog applications far more than cold submissions do.',
+ g:[['Steps',['Attend ISSCC (February, San Francisco) as a student or volunteer','Ask Lightmatter colleagues for introductions to analog and SerDes teams','Reach out to UCLA alumni on NVIDIA analog and SerDes teams','Prepare a 60-second pitch for your best project','Line up a professor or lab mentor as a reference by Summer 2027']]]}
+];
+OPT.forEach(o=>S.push(o));
+
 const byN={};S.forEach(s=>{byN[s.n]=s;s.ids=[];s.g.forEach((g,gi)=>g[1].forEach((_,ii)=>s.ids.push(`s${s.n}-${gi}-${ii}`)))});
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const col=b=>`var(${BR[b][1]})`;
@@ -450,11 +522,13 @@ const unlocked=s=>s.pre.every(p=>pctOf(byN[p])>=.5);
 const treeEl=document.getElementById('treeEl'),svg=document.getElementById('edges');
 const ROW=104,TOP=26;
 treeEl.style.height=(TOP+10*ROW+20)+'px';
-treeEl.insertAdjacentHTML('beforeend',S.map(s=>`<button class="node${s.goal?' goal':''}" id="node-${s.n}" data-n="${s.n}" style="--b:${col(s.br)};left:calc(86px + (100% - 172px)*${(s.x-14)/72});top:${TOP+s.r*ROW}px"><small>${s.goal?'Goal':'Stage '+s.n}</small><strong>${esc(s.name)}</strong><span class="bar"><i></i></span></button>`).join(''));
+treeEl.insertAdjacentHTML('beforeend',S.filter(s=>!s.opt).map(s=>`<button class="node${s.goal?' goal':''}" id="node-${s.n}" data-n="${s.n}" style="--b:${col(s.br)};left:calc(86px + (100% - 172px)*${(s.x-14)/72});top:${TOP+s.r*ROW}px"><small>${s.goal?'Goal':'Stage '+s.n}</small><strong>${esc(s.name)}</strong><span class="bar"><i></i></span></button>`).join(''));
+document.getElementById('sideEl').innerHTML=S.filter(s=>s.opt).map(s=>`<button class="node" id="node-${s.n}" data-n="${s.n}" style="--b:${col(s.br)}"><small>Optional · needs ${s.pre.map(p=>'Stage '+p).join(', ')}</small><strong>${esc(s.name)}</strong><span class="bar"><i></i></span></button>`).join('');
+document.getElementById('sideEl').addEventListener('click',e=>{const b=e.target.closest('.node');if(b)select(+b.dataset.n,true)});
 document.getElementById('legend').innerHTML=Object.keys(BR).filter(k=>k!=='goal').map(k=>`<span><i style="background:${col(k)}"></i>${BR[k][0]}</span>`).join('');
 function drawEdges(){
   const W=treeEl.clientWidth;let h='';
-  S.forEach(s=>{const c=document.getElementById('node-'+s.n);s.pre.forEach(p=>{const a=document.getElementById('node-'+p);
+  S.filter(s=>!s.opt).forEach(s=>{const c=document.getElementById('node-'+s.n);s.pre.forEach(p=>{const a=document.getElementById('node-'+p);
     const x1=a.offsetLeft,y1=a.offsetTop+a.offsetHeight,x2=c.offsetLeft,y2=c.offsetTop,my=(y1+y2)/2;
     const lit=pctOf(byN[p])>=.5;
     h+=`<path d="M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}" fill="none" stroke="${lit?col(byN[p].br):'var(--line)'}" stroke-width="${lit?3:2}" ${lit?'':'stroke-dasharray="5 5"'}/>`})});
@@ -477,9 +551,9 @@ function renderPanel(){
   const s=byN[sel];const p=pctOf(s);
   const pre=s.pre.map(n=>byN[n]);
   panel.style.setProperty('--b',col(s.br));
-  panel.innerHTML=`<div class="ph"><small>${s.goal?'Goal':'Stage '+s.n} · ${BR[s.br][0]} · ${Math.round(p*100)}% done</small><h2>${esc(s.name)}</h2><p>${esc(s.why)}</p>
+  panel.innerHTML=`<div class="ph"><small>${s.opt?'Optional':s.goal?'Goal':'Stage '+s.n} · ${BR[s.br][0]} · ${Math.round(p*100)}% done</small><h2>${esc(s.name)}</h2><p>${esc(s.why)}</p>
    <div class="chips">${s.hrs?`<span class="chip">About ${s.hrs} study hours</span>`:''}${pre.length?pre.map(q=>`<span class="chip">Needs: ${esc(q.name)} ${Math.round(pctOf(q)*100)}%</span>`).join(''):''}</div></div>
-   <div class="pb">${s.eq?`<h3>Key equations</h3>`+s.eq.map(e=>`<div class="eq">${tex(e)}</div>`).join(''):''}
+   <div class="pb">${s.spec?`<h3>Example targets</h3><table class="spec">${s.spec.map(r=>`<tr><th>${esc(r[0])}</th><td>${esc(r[1])}</td></tr>`).join('')}</table><p class="note" style="margin:4px 0 0">Example numbers to design against; adjust to your process.</p>`:''}${s.eq?`<h3>Key equations</h3>`+s.eq.map(e=>`<div class="eq">${tex(e)}</div>`).join(''):''}
    ${s.info?s.info.map(f=>`<h3>${esc(f[0])}</h3><ul class="info">${f[1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join(''):''}
    ${s.flow?`<h3>Signal chain</h3><div class="flow">${s.flow.map(f=>`<span>${esc(f)}</span>`).join('<b>→</b>')}</div>`:''}
    ${s.g.map((g,gi)=>`<h3>${esc(g[0])}<span>${g[1].filter((_,ii)=>state.done[`s${s.n}-${gi}-${ii}`]).length}/${g[1].length}</span></h3><ul class="ck">${g[1].map((it,ii)=>{const id=`s${s.n}-${gi}-${ii}`;return `<li><label><input type="checkbox" data-id="${id}" ${state.done[id]?'checked':''}><span>${esc(it)}</span></label></li>`}).join('')}</ul>`).join('')}
@@ -499,10 +573,10 @@ panel.addEventListener('input',e=>{const n=e.target.dataset.note;if(!n)return;st
 // ---------- header + next ----------
 const ORDER=[1,2,3,4,8,5,6,17,12,7,10,9,13,14,18,11,15,16,19,20];
 function renderTop(){
-  const all=S.flatMap(s=>s.ids);const d=all.filter(i=>state.done[i]).length;
+  const all=S.filter(s=>!s.opt).flatMap(s=>s.ids);const d=all.filter(i=>state.done[i]).length;
   document.getElementById('pct').textContent=Math.round(d/all.length*100)+'%';
-  document.getElementById('hrsLeft').textContent=Math.round(S.reduce((a,s)=>a+(s.hrs||0)*(1-pctOf(s)),0)).toLocaleString();
-  document.getElementById('stDone').textContent=S.filter(s=>!s.goal&&pctOf(s)===1).length+'/19';
+  document.getElementById('hrsLeft').textContent=Math.round(S.filter(s=>!s.opt).reduce((a,s)=>a+(s.hrs||0)*(1-pctOf(s)),0)).toLocaleString();
+  document.getElementById('stDone').textContent=S.filter(s=>!s.goal&&!s.opt&&pctOf(s)===1).length+'/19';
   const nx=ORDER.map(n=>byN[n]).find(s=>pctOf(s)<1&&unlocked(s))||byN[20];
   document.getElementById('next').innerHTML=`<span>Recommended next: <strong>${nx.goal?'':'Stage '+nx.n+', '}${esc(nx.name)}</strong> (${Math.round(pctOf(nx)*100)}% done)</span><button data-go="${nx.n}">Open it</button>`;
 }
@@ -514,8 +588,8 @@ if(dd<=0)document.getElementById('daysL').textContent='applications are open';
 
 
 // ---------- timeline ----------
-{const t0=new Date(2026,11,1),t1=new Date(2029,0,1),span=t1-t0;const pos=d=>((d-t0)/span*100).toFixed(2);
- const mo=[];for(let y=2027;y<=2028;y++)for(const m of [0,3,6,9])mo.push(`<span style="left:${pos(new Date(y,m,1))}%">${['Jan','Apr','Jul','Oct'][m/3]} ${String(y).slice(2)}</span>`);
+{const t0=new Date(2026,11,1),t1=new Date(2030,0,1),span=t1-t0;const pos=d=>((d-t0)/span*100).toFixed(2);
+ const mo=[];for(let y=2027;y<=2029;y++)for(const m of [0,6])mo.push(`<span style="left:${pos(new Date(y,m,1))}%">${m?'Jul':'Jan'} ${String(y).slice(2)}</span>`);
  const tp=pos(now);const showT=now>=t0&&now<t1;
  document.getElementById('gantt').innerHTML=`<div class="months"><div></div><div>${mo.join('')}</div></div>`+PHASES.map(p=>{const a=new Date(p[2][0],p[2][1],1),b=new Date(p[3][0],p[3][1],1);
   return `<div class="grow"><div class="lab">${esc(p[0])}<span>${esc(p[5])}</span></div><div class="track">${showT?`<div class="today" style="left:${tp}%"></div>`:''}<i style="--b:${col(p[4])};left:${pos(a)}%;width:${(pos(b)-pos(a)).toFixed(2)}%"></i><em style="${+pos(b)>62?`right:${(100-pos(a)).toFixed(2)}%;text-align:right`:`left:${pos(b)}%`}">${esc(p[1])}</em></div></div>`}).join('')
@@ -538,7 +612,7 @@ function paintLists(){
 document.body.addEventListener('change',e=>{const x=e.target.dataset.x;if(!x)return;if(e.target.checked)state.done[x]=1;else delete state.done[x];persist();paintLists()});
 
 function refresh(keepPanel){
-  if(keepPanel){const s=byN[sel];panel.querySelector('.ph small').textContent=`${s.goal?'Goal':'Stage '+s.n} · ${BR[s.br][0]} · ${Math.round(pctOf(s)*100)}% done`;
+  if(keepPanel){const s=byN[sel];panel.querySelector('.ph small').textContent=`${s.opt?'Optional':s.goal?'Goal':'Stage '+s.n} · ${BR[s.br][0]} · ${Math.round(pctOf(s)*100)}% done`;
     panel.querySelectorAll('.pb h3 span').forEach((sp,gi)=>{const g=s.g[gi];if(g)sp.textContent=g[1].filter((_,ii)=>state.done[`s${s.n}-${gi}-${ii}`]).length+'/'+g[1].length})}
   else renderPanel();
   paintNodes();renderTop();paintLists();
