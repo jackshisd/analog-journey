@@ -173,7 +173,7 @@ footer{padding:28px 0 40px;color:var(--mute);font-size:13px}
 
 <section class="band" id="timeline"><div class="wrap">
   <h2>Two years, eight phases</h2>
-  <p class="lede">The red line is today. Applications open before the tape-out, so the post-layout OTA from Spring 2027 has to carry the first round.</p>
+  <p class="lede">The red line is today. Applications open before the tape-out, so the post-layout OTA from Spring 2027 has to carry the first round. The tape-out is finished by Spring 2028, and silicon comes back for validation in December 2028.</p>
   <div class="scroll"><div class="gantt" id="gantt"></div></div>
 </div></section>
 
@@ -306,7 +306,7 @@ const S=[
  ['Understand',['Probe and cable loading','Calibration','Measurement bandwidth','Noise floor','Instrument accuracy','De-embedding','Grounding','Repeatability','Measurement uncertainty']]]},
 {n:18,name:'Silicon validation at Lightmatter',br:'lab',x:14,r:3,pre:[3,17],why:'Summer 2027. Not a substitute for transistor design, but proof you know how silicon differs from simulation.',
  g:[['Seek experience with',['Electrical and optical characterisation','PVT measurements','Automated instrumentation','Pre-stress/post-stress comparisons','Measurement uncertainty','Failure reproduction','Root-cause analysis','Simulation-to-measurement correlation','Device degradation','Collaboration with analog and SerDes designers']]]},
-{n:19,name:'Tape-out',br:'lab',x:40,r:9,pre:[10,16],why:'May land after Summer 2028 recruiting, so earlier post-layout projects carry the first applications.',
+{n:19,name:'Tape-out',br:'lab',x:40,r:9,pre:[10,16],why:'Tape-out finished by Spring 2028, with silicon validation in December 2028. Applications in August to October 2027 come first, so the post-layout OTA carries that round, but the tape-out is done before the internship and is yours to discuss in later interviews and new-grad applications.',
  g:[['A strong tape-out includes',['Clear ownership of a block','Quantitative specifications','Architecture justification','Hand calculations','Schematic verification','PVT corners','Monte Carlo yield','Layout','DRC and LVS','Parasitic extraction','Post-layout closure','ESD, pad and load considerations','Measurement plan','Fabricated-silicon characterisation']]]},
 {n:20,name:'Internship ready',br:'goal',x:74,r:9,pre:[9,16,18],goal:1,why:'Strong fundamentals, transistor-level designs you own, the full IC flow, and reasoning through unfamiliar problems out loud.',
  g:[['Ready when',['Applications sent to every target by October 2027','At least one post-layout project on the résumé','Interview mastery list fully ticked','Readiness standard fully ticked']]]}
@@ -318,12 +318,12 @@ const PHASES=[
  ['Summer 2027','Lightmatter Q&R',[2027,6],[2027,9],'lab','Characterisation, reliability, automation, networking',[17,18]],
  ['Apply','Summer 2028 roles',[2027,7],[2027,10],'goal','Apply immediately; do not wait for the tape-out',[]],
  ['Fall 2027','High-speed theory',[2027,8],[2028,0],'hs','Transmission lines, comms, SerDes; start the high-speed project',[13,14,15,16]],
- ['Winter–Spring 2028','Finish TIA, start tape-out',[2028,0],[2028,6],'hs','Plus NVIDIA-style technical interview practice',[16,19]],
+ ['Winter–Spring 2028','Finish TIA, complete tape-out',[2028,0],[2028,6],'hs','Tape-out done by end of Spring; interview practice',[16,19]],
  ['Summer 2028','Internship',[2028,6],[2028,9],'goal','Analog/mixed-signal internship',[]],
- ['Fall 2028','Tape out and graduate',[2028,8],[2028,12],'lab','Tape out, apply for new-grad roles, graduate in December',[19]]
+ ['Fall 2028','Silicon validation, graduate',[2028,8],[2028,12],'lab','Validate silicon in December, apply for new-grad roles, graduate',[19]]
 ];
-const LADDER=[['RC/RLC filter and bench measurement',2],['Common-source amplifier',4],['Current mirror and differential pair',5],['Two-stage OTA through post-layout extraction',9],['TIA, CTLE or CML transmitter through post-layout extraction',16],['Tape-out block',19],['Fabricated-silicon characterisation',19]];
-const RESUME=[['By Fall 2027',['CMOS transistor-level design','Cadence Virtuoso and Spectre','Noise and stability analysis','PVT and Monte Carlo analysis','Layout, DRC, LVS and PEX','Python automation','Semiconductor characterisation at Lightmatter','One complete post-layout analog project']],['By Fall 2028',['High-speed mixed-signal project','Tape-out','Analog internship','Silicon measurement, if available']]];
+const LADDER=[['RC/RLC filter and bench measurement',2],['Common-source amplifier',4],['Current mirror and differential pair',5],['Two-stage OTA through post-layout extraction',9],['TIA, CTLE or CML transmitter through post-layout extraction',16],['Tape-out block, finished by Spring 2028',19],['Fabricated-silicon characterisation, December 2028',19]];
+const RESUME=[['By Fall 2027',['CMOS transistor-level design','Cadence Virtuoso and Spectre','Noise and stability analysis','PVT and Monte Carlo analysis','Layout, DRC, LVS and PEX','Python automation','Semiconductor characterisation at Lightmatter','One complete post-layout analog project']],['By Spring 2028',['High-speed mixed-signal project','Tape-out completed']],['By December 2028',['Analog internship','Silicon validation results']]];
 const IV=[['Devices and stages',['MOSFET operating regions','g\u2098, r\u2092, body effect and capacitances','Common-source amplifier','Source follower','Current mirror','Differential pair','Cascode']],['Feedback, noise, architecture',['Feedback','Poles and zeros','Stability and phase margin','Slew rate and settling','Thermal and flicker noise','Mismatch','Op-amp architecture','Comparators']],['Mixed-signal and high-speed',['Sampling and aliasing','ADC/DAC basics','PLL fundamentals','Transmission-line reflections','Eye diagrams','Jitter','CTLE, DFE, FFE and CDR','Your design project in exhaustive detail']]];
 const READY=[['Design',['Derive circuit behaviour without simulation','Predict simulation results before running them','Design from numerical specifications','Explain every transistor in your circuit','Defend your topology and sizing decisions']],['Verification and silicon',['Complete layout and extracted verification','Explain the worst PVT and mismatch cases','Describe what changed after layout','Design a realistic silicon measurement plan','Reason aloud when shown an unfamiliar circuit']]];
 const PRI=[['Analog transistor design',45,'core'],['Cadence and layout',20,'tool'],['High-speed and SerDes concepts',15,'hs'],['Project documentation and interview practice',10,'mixed'],['Automation, Verilog-A and lab skills',10,'lab']];
@@ -333,9 +333,9 @@ const PLAN=[
  ['Summer 2027','Lightmatter',['Lightmatter Q&R work','Device characterisation','Reliability testing','Automation','Network with analog, photonics and SerDes engineers','Keep analog fundamentals warm'],'Silicon validation experience on the résumé',[17,18]],
  ['Apply','August to October 2027',['NVIDIA mixed-signal design','NVIDIA NVLink/SerDes','Apple analog/mixed-signal','Broadcom SerDes','Marvell high-speed analog','Lightmatter analog design','Qualcomm mixed-signal PHY','ADI/TI analog design'],'Every application sent. Do not wait for the tape-out',[9,20]],
  ['Fall 2027','September to December 2027',['Transmission lines','High-speed communications','SerDes architecture','Begin the high-speed analog project'],'High-speed project under way',[13,14,15,16]],
- ['Winter–Spring 2028','January to June 2028',['Finish the TIA, CTLE or CML project','Begin tape-out design','Practise NVIDIA technical interviews'],'Post-layout high-speed block',[16,19,20]],
+ ['Winter–Spring 2028','January to June 2028',['Finish the TIA, CTLE or CML project','Complete tape-out design and post-layout verification','Practise NVIDIA technical interviews','Submit the tape-out by the end of Spring 2028'],'Post-layout high-speed block and a finished tape-out',[16,19,20]],
  ['Summer 2028','June to September 2028',['Complete an analog/mixed-signal internship'],'Internship',[20]],
- ['Fall 2028','September to December 2028',['Tape out','Apply for new-graduate roles','Graduate in December 2028'],'Tape-out and new-grad offers',[19]]
+ ['Fall 2028','September to December 2028',['Validate and characterise the fabricated silicon in December 2028','Apply for new-graduate roles','Graduate in December 2028'],'Silicon validation results and new-grad offers',[19,17]]
 ];
 
 // Extra depth per stage: hrs = rough study-hour estimate, eq = more hand-calc equations,
